@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buy MTN, Telecel, and AirtelTigo data bundles instantly. Fast delivery, secure payment via Paystack, and easy order tracking." />
+  <title>Primebundle | Buy Data Bundles Instantly</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/customer.css" />
+
+  <link rel="icon" href="assets/logo/favicon.ico" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="index.html" class="site-logo" aria-label="Primebundle Home">
+          <img src="assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="pages/buy.html">Buy Data</a>
+          <a href="pages/track.html">Track Order</a>
+          <a href="pages/faq.html">FAQs</a>
+          <a href="pages/support.html">Support</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="pages/buy.html" class="btn btn-primary btn-sm" style="display:none;" id="header-buy-btn">Buy Now</a>
+
+          <button class="theme-toggle" aria-label="Toggle dark mode" data-theme-toggle title="Toggle theme">
+            <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></span>
+          </button>
+
+          <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="index.html" class="active"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+        <a href="pages/buy.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Buy Data</a>
+        <a href="pages/track.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Track Order</a>
+        <a href="pages/faq.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> FAQs</a>
+        <a href="pages/support.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Support</a>
+        <div class="mobile-cta">
+          <a href="pages/buy.html" class="btn btn-primary btn-full">Buy Data Now</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-main" id="main-content">
+
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-eyebrow" role="note">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Fast &amp; Secure Data Bundles
+            </div>
+            <h1 id="hero-heading">
+              Buy Data Bundles<br />
+              <span class="text-gradient">Instantly in Ghana</span>
+            </h1>
+            <p>
+              Purchase MTN, Telecel, and AirtelTigo data bundles in seconds.
+              Payment confirmed, data delivered  no account required.
+            </p>
+            <div class="hero-actions">
+              <a href="pages/buy.html" class="btn btn-primary btn-lg">Buy Data Now</a>
+              <a href="pages/track.html" class="btn btn-outline btn-lg">Track My Order</a>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats" aria-label="Primebundle by the numbers">
+            <div class="stat-card">
+              <div class="stat-value">5k+</div>
+              <div class="stat-label">Orders Delivered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">99%</div>
+              <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">&lt;10 min</div>
+              <div class="stat-label">Avg. Delivery</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NETWORKS ============ -->
+      <section class="section networks-section" aria-labelledby="networks-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Supported Networks</span>
+            <h2 id="networks-heading">Choose Your Network</h2>
+            <p>We support all major mobile networks in Ghana. Same great price, fast delivery.</p>
+          </div>
+
+          <div class="networks-grid">
+            <!-- MTN -->
+            <a href="pages/buy.html?network=mtn" class="network-card" role="link" aria-label="Buy MTN data bundles">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon mtn" aria-hidden="true"><img src="../assets/icons/mtn-new-logo.svg"></div>
+              <h3>MTN</h3>
+              <p>Starting from GHS 2.00</p>
+            </a>
+
+            <!-- Telecel -->
+            <a href="pages/buy.html?network=telecel" class="network-card" role="link" aria-label="Buy Telecel data bundles">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon telecel" aria-hidden="true"><img src="../assets/icons/telecel.png"></div>
+              <h3>Telecel</h3>
+              <p>Starting from GHS 2.00</p>
+            </a>
+
+            <!-- AirtelTigo -->
+            <a href="pages/buy.html?network=airteltigo" class="network-card" role="link" aria-label="Buy AirtelTigo data bundles">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon airteltigo" aria-hidden="true"><img src="../assets/icons/airtel-tigo.png"></div>
+              <h3>AirtelTigo</h3>
+              <p>Starting from GHS 4.10</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="section" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Simple Process</span>
+            <h2 id="how-heading">How It Works</h2>
+            <p>Buy data in three easy steps. No account, no stress.</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+              <h3>1. Pick Your Bundle</h3>
+              <p>Select your network, choose a data bundle size and validity that suits you.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+              <h3>2. Pay Securely</h3>
+              <p>Complete payment via Paystack  Mobile Money or card. Your payment is confirmed server-side.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <h3>3. Receive Instantly</h3>
+              <p>Your data is delivered to your phone within minutes after payment confirmation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHY PRIMEBUNDLE ============ -->
+      <section class="section networks-section" aria-labelledby="why-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Why Choose Us</span>
+            <h2 id="why-heading">Why Primebundle?</h2>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <h3>Secure Payments</h3>
+              <p>All payments are processed by Paystack. We verify every transaction server-side before delivering your data.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+              <h3>No Account Needed</h3>
+              <p>Buy data as a guest. Just enter your phone number and pay. Your order ID is your receipt.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+              <h3>Easy Order Tracking</h3>
+              <p>Track your order anytime using your Order ID and phone number. OTP verification keeps your data private.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h3>24/7 Availability</h3>
+              <p>Buy data bundles any time of day or night. Our system is always on and ready for your order.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3>Privacy Protected</h3>
+              <p>Your phone number is always masked. We never share your personal information with third parties.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <h3>Fast Delivery</h3>
+              <p>Data is delivered automatically after payment is confirmed. Most orders complete in under 2 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ PREVIEW ============ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">FAQ</span>
+            <h2 id="faq-heading">Common Questions</h2>
+          </div>
+
+          <div class="faq-list" id="home-faq">
+            <div class="faq-item">
+              <button class="faq-question" aria-expanded="false">
+                Do I need to create an account to buy data?
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" role="region">
+                <div class="faq-answer-inner">
+                  No account is needed. Simply select your network and bundle, enter your phone number, and complete payment. Your order ID serves as your receipt.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" aria-expanded="false">
+                How long does delivery take?
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" role="region">
+                <div class="faq-answer-inner">
+                  Most orders are delivered within 12 minutes after your payment is confirmed. In rare cases, delivery may take up to 10 minutes.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" aria-expanded="false">
+                How do I track my order?
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" role="region">
+                <div class="faq-answer-inner">
+                  Go to the Track Order page, enter your Order ID and phone number, then verify with the OTP sent to your phone via SMS.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" aria-expanded="false">
+                What payment methods are accepted?
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" role="region">
+                <div class="faq-answer-inner">
+                  We accept Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo Money) and debit/credit cards through Paystack.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center" style="margin-top: var(--space-8);">
+            <a href="pages/faq.html" class="btn btn-outline">View All FAQs</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <div class="container">
+          <h2 id="cta-heading">Ready to Buy Data?</h2>
+          <p>Join thousands of Ghanaians enjoying fast, reliable data delivery from Primebundle.</p>
+          <a href="pages/buy.html" class="btn btn-primary btn-lg">Get Started Now</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-main">
+          <!-- Brand -->
+          <div class="footer-brand">
+            <a href="index.html" class="logo-text" aria-label="Primebundle Home">PRIMEBUNDLE</a>
+            <p>Fast, secure, and reliable data bundle purchases for MTN, Telecel, and AirtelTigo customers across Ghana.</p>
+            <div class="footer-trust">
+              <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Paystack Secured</span>
+              <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Privacy Protected</span>
+              <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Instant Delivery</span>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="pages/buy.html">Buy Data</a></li>
+              <li><a href="pages/track.html">Track Order</a></li>
+              <li><a href="pages/faq.html">FAQs</a></li>
+              <li><a href="pages/support.html">Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="pages/terms.html">Terms of Service</a></li>
+              <li><a href="pages/privacy.html">Privacy Policy</a></li>
+              <li><a href="pages/refund-policy.html">Refund Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Support -->
+          <div class="footer-col">
+            <h4>Support</h4>
+            <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <a href="mailto:primebundleservices@gmail.com" style="color:var(--green-500);">primebundleservices@gmail.com</a></div>
+            <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mon - Fri, 8am - 6pm GMT</div>
+            <div class="footer-contact-item" style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--text-muted);">
+              Payments are processed securely via Paystack. Phone numbers are masked to protect your privacy.
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+          <p>© 2025 Primebundle. All rights reserved. Data delivery is subject to network availability.</p>
+          <div class="footer-bottom-links">
+            <a href="pages/terms.html">Terms</a>
+            <a href="pages/privacy.html">Privacy</a>
+            <a href="pages/refund-policy.html">Refunds</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- WhatsApp Floating Button -->
+  <a id="whatsapp-fab" href="https://wa.me/233595026870?text=Hi%20PrimeBundle%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp" style="
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  " onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 24px rgba(37,211,102,0.6)';" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(37,211,102,0.45)';">
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 32 32" fill="white">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.496.654 4.843 1.8 6.876L2 30l7.312-1.774A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.46 11.46 0 0 1-5.847-1.6l-.42-.25-4.34 1.052 1.087-4.22-.274-.433A11.46 11.46 0 0 1 4.5 16C4.5 9.596 9.596 4.5 16 4.5S27.5 9.596 27.5 16 22.404 27.5 16 27.5zm6.29-8.44c-.344-.172-2.04-1.006-2.356-1.12-.316-.115-.546-.172-.776.172-.23.344-.89 1.12-1.09 1.35-.2.23-.4.258-.744.086-.344-.172-1.452-.535-2.767-1.707-1.022-.912-1.713-2.037-1.913-2.381-.2-.344-.021-.53.15-.7.154-.153.344-.4.516-.6.172-.2.23-.344.344-.574.115-.23.058-.43-.029-.6-.086-.172-.776-1.87-1.063-2.562-.28-.673-.564-.582-.776-.592l-.66-.011c-.23 0-.6.086-.915.43s-1.2 1.17-1.2 2.854 1.228 3.31 1.4 3.54c.172.23 2.417 3.69 5.858 5.172.819.354 1.458.565 1.956.722.822.261 1.57.224 2.161.136.66-.099 2.04-.834 2.327-1.638.287-.804.287-1.493.2-1.638-.086-.143-.316-.23-.66-.4z"/>
+    </svg>
+  </a>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="alert" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

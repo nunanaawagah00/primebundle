@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex, nofollow" />
+  <title>Admin Users — Primebundle Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" /><link rel="stylesheet" href="../css/base.css" /><link rel="stylesheet" href="../css/admin.css" />
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+  <style>
+    .user-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--space-5); display:flex; align-items:center; gap:var(--space-4); transition:box-shadow var(--transition); }
+    .user-card:hover { box-shadow:var(--shadow-md); }
+    .user-card-avatar { width:48px; height:48px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:var(--text-lg); flex-shrink:0; }
+    .user-card-info { flex:1; min-width:0; }
+    .user-card-name { font-weight:600; font-size:var(--text-sm); }
+    .user-card-email { font-size:var(--text-xs); color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .users-grid { display:grid; grid-template-columns:1fr; gap:var(--space-4); }
+    @media(min-width:768px){ .users-grid { grid-template-columns:1fr 1fr; } }
+    @media(min-width:1200px){ .users-grid { grid-template-columns:1fr 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-logo"><a href="dashboard.html"><img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/><span class="logo-text" style="display:none;">PRIMEBUNDLE</span></a></div>
+        <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/dashboard.svg" alt=""></span>Dashboard</a>
+      <a href="orders.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/orders.svg" alt=""></span>Orders<span class="nav-badge" id="pending-orders-count" style="display:none">0</span></a>
+      <a href="refunds.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/refunds.svg" alt=""></span>Refunds</a>
+      <a href="reconciliation.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/reconciliation.svg" alt=""></span>Reconciliation</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Reports</div>
+      <a href="audit-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/audit-logs.svg" alt=""></span>Audit Logs</a>
+      <a href="delivery-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/delivery-logs.svg" alt=""></span>Delivery Logs</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Communication</div>
+      <a href="chat.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/chat.svg" alt=""></span>Chat Centre</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);" id="owner-nav-label">Owner</div>
+      <a href="admin-users.html"  class="sidebar-link active" aria-current="page" id="nav-admin-users"><span class="nav-icon"><img src="../assets/icons/users.svg" alt=""></span>Admin Users</a>
+      <a href="settings.html" class="sidebar-link" id="nav-settings"><span class="nav-icon"><img src="../assets/icons/settings.svg" alt=""></span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user" role="button" tabindex="0"><div class="user-avatar" id="user-avatar">A</div><div class="user-info"><div class="user-name" id="user-name">Admin</div><div class="user-role" id="user-role">Ultimate Admin</div></div><span style="color:var(--text-muted);font-size:var(--text-xs);">▾</span></div>
+      <div class="action-menu" id="user-dropdown"><button class="action-menu-item" onclick="window.location.href='settings.html'"><span class="item-icon"><img src="../assets/icons/settings.svg"></span>Settings</button><button class="action-menu-item danger" id="logout-btn"><span class="item-icon"><img src="../assets/icons/sign-out.svg"></span>Sign Out</button></div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle"><img src="../assets/icons/menu.svg" alt="Menu" style="width:20px;height:20px;"/></button>
+        <div><div class="topbar-title-wrap"><div class="topbar-title">Admin Users</div><div class="topbar-breadcrumb">Manage admin accounts and permissions</div></div></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" id="notif-btn" aria-label="Notifications" style="position:relative;">
+          <img src="../assets/icons/bell.svg" alt="" style="width:18px;height:18px;" onerror="this.outerHTML='🔔'"><span class="topbar-notif-dot" id="notif-dot" style="display:none;"></span>
+        </button>
+        <button class="theme-toggle topbar-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><img class="theme-icon-dark" src="../assets/icons/dark-mode.svg" alt="Dark" style="width:20px;height:20px;" /><img class="theme-icon-light" src="../assets/icons/light-mode.svg" alt="Light" style="width:20px;height:20px;display:none;" /></button>
+      </div>
+    </header>
+
+    <main class="admin-page">
+      <div class="page-header">
+        <div><h1>Admin Users</h1><p class="page-subtitle">Invite and manage admin accounts.</p></div>
+        <button class="btn btn-primary btn-sm" id="invite-btn">+ Invite Admin</button>
+      </div>
+
+      <!-- Pending approvals -->
+      <div id="pending-section" style="display:none; margin-bottom:var(--space-6);">
+        <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);display:flex;align-items:center;gap:var(--space-2);">Pending Approval <span class="nav-badge" id="pending-count" style="position:static;">0</span></h2>
+        <div class="users-grid" id="pending-grid"></div>
+      </div>
+
+      <!-- Active admins -->
+      <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);">Active Admins</h2>
+      <div class="users-grid" id="active-grid">
+        <div style="color:var(--text-muted);font-size:var(--text-sm);">Loading…</div>
+      </div>
+
+      <!-- Denied admins -->
+      <div id="denied-section" style="display:none; margin-top:var(--space-6);">
+        <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);display:flex;align-items:center;gap:var(--space-2);color:var(--error);">
+          Denied Access <span class="nav-badge" id="denied-count" style="position:static;background:var(--error);">0</span>
+        </h2>
+        <div class="users-grid" id="denied-grid"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- INVITE MODAL -->
+<div class="modal-overlay" id="invite-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Invite Admin</h2><button class="modal-close" id="close-invite-modal"><img src="../assets/icons/close.svg" alt="Close" style="width:14px;height:14px;"/></button></div>
+    <div class="form-group" style="margin-bottom:var(--space-4);">
+      <label>Full Name</label>
+      <input type="text" class="form-control" id="invite-name" placeholder="John Doe" />
+    </div>
+    <div class="form-group" style="margin-bottom:var(--space-5);">
+      <label>Email Address</label>
+      <input type="email" class="form-control" id="invite-email" placeholder="admin@example.com" />
+    </div>
+    <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-5);">An account will be created. The admin must set their password on first login.</p>
+    <button class="btn btn-primary btn-full" id="send-invite-btn">Send Invitation</button>
+  </div>
+</div>
+
+<div id="toast-container" role="alert" aria-live="polite"></div>
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  loadAdmins();
+
+  function loadAdmins() {
+    apiRequest('/api/admin/users').then(function(data) {
+      var admins = data.admins || [];
+      var pending = admins.filter(function(a){ return a.status === 'pending_approval'; });
+      var denied  = admins.filter(function(a){ return a.status === 'denied' || a.status === 'disabled'; });
+      var active  = admins.filter(function(a){ return a.status !== 'pending_approval' && a.status !== 'denied' && a.status !== 'disabled'; });
+
+      // Pending section
+      var pendingSection = document.getElementById('pending-section');
+      if (pending.length) {
+        pendingSection.style.display = 'block';
+        document.getElementById('pending-count').textContent = pending.length;
+        document.getElementById('pending-grid').innerHTML = pending.map(renderUserCard).join('');
+      } else {
+        pendingSection.style.display = 'none';
+      }
+
+      // Active section
+      document.getElementById('active-grid').innerHTML = active.length
+        ? active.map(renderUserCard).join('')
+        : '<div style="color:var(--text-muted);font-size:var(--text-sm);">No active admins yet.</div>';
+
+      // Denied section
+      var deniedSection = document.getElementById('denied-section');
+      if (denied.length) {
+        deniedSection.style.display = 'block';
+        document.getElementById('denied-count').textContent = denied.length;
+        document.getElementById('denied-grid').innerHTML = denied.map(renderUserCard).join('');
+      } else {
+        deniedSection.style.display = 'none';
+      }
+
+    }).catch(function() {
+      document.getElementById('active-grid').innerHTML = '<div style="color:var(--error);font-size:var(--text-sm);">Failed to load admin users.</div>';
+    });
+  }
+
+  function renderUserCard(admin) {
+    var initials = (admin.name || admin.email || '?').charAt(0).toUpperCase();
+    var statusBadge = admin.status === 'active'
+      ? '<span class="badge badge-success">Active</span>'
+      : admin.status === 'pending_approval'
+      ? '<span class="badge badge-warning">Pending</span>'
+      : (admin.status === 'denied' || admin.status === 'disabled')
+      ? '<span class="badge badge-error">Denied</span>'
+      : '<span class="badge badge-error">Disabled</span>';
+    var roleBadge = admin.role === 'owner'
+      ? '<span class="badge badge-info" style="margin-left:4px;">Owner</span>'
+      : '<span class="badge badge-gray" style="margin-left:4px;">Admin</span>';
+
+    var actions = '';
+    if (admin.status === 'pending_approval') {
+      // Pending: Approve or Deny (reversible)
+      actions = '<div style="display:flex;gap:var(--space-2);margin-top:var(--space-3);">'
+        + '<button class="btn btn-primary btn-sm" onclick="approveAdmin(\''+admin._id+'\')"><img src="../assets/icons/users.svg" alt="" style="width:13px;height:13px;filter:brightness(0) invert(1);margin-right:3px;vertical-align:middle;"> Approve</button>'
+        + '<button class="btn btn-sm" style="border:1px solid var(--error);color:var(--error);background:transparent;" onclick="denyAdmin(\''+admin._id+'\',\''+escapeHtml(admin.email)+'\')">✕ Deny</button>'
+        + '</div>';
+    } else if (admin.status === 'denied' || admin.status === 'disabled') {
+      // Denied: Approve to reinstate or permanently Delete
+      actions = '<div style="display:flex;gap:var(--space-2);margin-top:var(--space-3);">'
+        + '<button class="btn btn-primary btn-sm" style="background:var(--gradient);color:#fff;" onclick="approveAdmin(\''+admin._id+'\')">✓ Approve</button>'
+        + '<button class="btn btn-sm" style="border:1px solid var(--error);color:var(--error);background:transparent;" onclick="deleteAdmin(\''+admin._id+'\',\''+escapeHtml(admin.email)+'\')">Delete</button>'
+        + '</div>';
+    } else if (admin.role !== 'owner') {
+      // Active non-owner: can Deny (reversible) or Delete permanently
+      actions = '<div style="display:flex;gap:var(--space-2);margin-top:var(--space-3);">'
+        + '<button class="btn btn-sm" style="border:1px solid var(--error);color:var(--error);background:transparent;" onclick="denyAdmin(\''+admin._id+'\',\''+escapeHtml(admin.email)+'\')">Deny Access</button>'
+        + '<button class="btn btn-sm" style="border:1px solid var(--error);color:var(--error);background:transparent;" onclick="deleteAdmin(\''+admin._id+'\',\''+escapeHtml(admin.email)+'\')">Delete</button>'
+        + '</div>';
+    }
+
+    return '<div class="user-card"><div class="user-card-avatar">'+initials+'</div><div class="user-card-info"><div class="user-card-name">'+escapeHtml(admin.name || 'No name')+'</div><div class="user-card-email">'+escapeHtml(admin.email)+'</div><div style="margin-top:var(--space-2);">'+statusBadge+roleBadge+'</div>'+actions+'</div></div>';
+  }
+
+  window.approveAdmin = function(adminId) {
+    apiRequest('/api/admin/approve/' + adminId, { method: 'POST' }).then(function() {
+      showToast('Admin approved and activated.', 'success');
+      loadAdmins();
+    }).catch(function(err) {
+      showToast(err.message || 'Failed to approve admin.', 'error');
+    });
+  };
+
+  window.denyAdmin = function(adminId, email) {
+    if (!confirm('Deny access for ' + email + '? You can approve them again later.')) return;
+    apiRequest('/api/admin/deny/' + adminId, { method: 'POST' }).then(function() {
+      showToast('Admin access denied.', 'success');
+      loadAdmins();
+    }).catch(function(err) {
+      showToast(err.message || 'Failed to deny admin.', 'error');
+    });
+  };
+
+  window.deleteAdmin = function(adminId, email) {
+    if (!confirm('Permanently delete ' + email + '? This cannot be undone.')) return;
+    apiRequest('/api/admin/users/' + adminId, { method: 'DELETE' }).then(function() {
+      showToast('Admin account deleted.', 'success');
+      loadAdmins();
+    }).catch(function(err) {
+      showToast(err.message || 'Failed to delete admin.', 'error');
+    });
+  };
+
+  // Invite modal
+  document.getElementById('invite-btn').addEventListener('click', function() {
+    document.getElementById('invite-modal').hidden = false;
+    document.getElementById('invite-modal').classList.add('active');
+  });
+  document.getElementById('close-invite-modal').addEventListener('click', function() {
+    document.getElementById('invite-modal').hidden = true;
+    document.getElementById('invite-modal').classList.remove('active');
+  });
+  document.getElementById('send-invite-btn').addEventListener('click', function() {
+    var name = document.getElementById('invite-name').value.trim();
+    var email = document.getElementById('invite-email').value.trim();
+    if (!email) { showToast('Email is required.', 'error'); return; }
+    apiRequest('/api/admin/invite', { method: 'POST', body: { name: name, email: email } }).then(function() {
+      showToast('Invitation sent successfully.', 'success');
+      document.getElementById('invite-modal').hidden = true;
+      document.getElementById('invite-modal').classList.remove('active');
+      document.getElementById('invite-name').value = '';
+      document.getElementById('invite-email').value = '';
+      loadAdmins();
+    }).catch(function(err) {
+      showToast(err.message || 'Failed to send invitation.', 'error');
+    });
+  });
+});
+</script>
+</body>
+</html>

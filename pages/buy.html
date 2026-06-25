@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buy MTN, Telecel, and AirtelTigo data bundles. Choose your network, select a bundle, and pay securely via Paystack." />
+  <title>Buy Data  Primebundle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo" aria-label="Primebundle Home">
+        <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="buy.html" class="active" aria-current="page">Buy Data</a>
+        <a href="track.html">Track Order</a>
+        <a href="faq.html">FAQs</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" data-theme-toggle>
+          <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></span>
+        </button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+      <a href="buy.html" class="active"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Buy Data</a>
+      <a href="track.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Track Order</a>
+      <a href="faq.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> FAQs</a>
+      <a href="support.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Support</a>
+    </nav>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <div class="section">
+      <div class="container">
+
+        <!-- Page Title -->
+        <div class="section-header" style="margin-bottom: var(--space-8);">
+          <span class="eyebrow">Buy Data</span>
+          <h1>Choose Your Bundle</h1>
+          <p>Select your network, pick a bundle, and pay securely. No account required.</p>
+        </div>
+
+        <!-- ===== STEP 1: SELECT NETWORK ===== -->
+        <div id="step-network">
+          <div class="bundles-header">
+            <h2 style="font-size: var(--text-xl);">Step 1  Select Network</h2>
+          </div>
+          <div class="networks-grid" role="group" aria-label="Select a network">
+            <button class="network-card" data-network="mtn" aria-pressed="false" type="button">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon mtn" aria-hidden="true"><img src="../assets/icons/mtn-new-logo.svg
+          "></div>
+              <h3>MTN</h3>
+              <p>Mobile network</p>
+            </button>
+            <button class="network-card" data-network="telecel" aria-pressed="false" type="button">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon telecel" aria-hidden="true"><img src="../assets/icons/telecel.png
+          "></div>
+              <h3>Telecel</h3>
+              <p>Mobile network</p>
+            </button>
+            <button class="network-card" data-network="airteltigo" aria-pressed="false" type="button">
+              <div class="network-check" aria-hidden="true"></div>
+              <div class="network-icon airteltigo" aria-hidden="true"><img src="../assets/icons/airtel-tigo.png
+          "></div>
+              <h3>AirtelTigo</h3>
+              <p>Mobile network</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider" style="margin: var(--space-8) 0;"></div>
+
+        <!-- ===== STEP 2: SELECT BUNDLE ===== -->
+        <div id="step-bundles" aria-live="polite">
+          <div class="bundles-header">
+            <h2 style="font-size: var(--text-xl);">
+              Step 2  Select Bundle
+              <span id="selected-network-label" style="color: var(--green-500); font-size: var(--text-base);"></span>
+            </h2>
+  
+          </div>
+
+          <div class="bundles-grid" id="bundles-grid" role="group" aria-label="Available data bundles">
+            <!-- Bundles injected by JS -->
+            <div class="card card-sm text-center" style="grid-column: 1/-1; padding: var(--space-10);">
+              <p>Select a network above to see available bundles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider" style="margin: var(--space-8) 0;"></div>
+
+        <!-- ===== STEP 3: ORDER DETAILS ===== -->
+        <div id="step-order" class="order-form-section" style="background:none; padding:0;">
+          <div class="order-form-wrapper">
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-5);">Step 3  Your Details</h2>
+
+            <!-- Summary -->
+            <div class="order-summary-card" id="order-summary" aria-live="polite">
+              <div class="order-summary-row">
+                <span class="label">Network</span>
+                <span class="value" id="summary-network"></span>
+              </div>
+              <div class="order-summary-row">
+                <span class="label">Bundle</span>
+                <span class="value" id="summary-bundle"></span>
+              </div>
+              <div class="order-summary-row">
+                <span class="label">Validity</span>
+                <span class="value" id="summary-validity"></span>
+              </div>
+              <div class="order-summary-row total">
+                <span class="label">Amount</span>
+                <span class="value" id="summary-price">GHS 0.00</span>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form id="order-form" novalidate>
+              <div class="form-group" style="margin-bottom: var(--space-4);">
+                <label for="recipient-phone">Recipient Phone Number</label>
+                <div class="phone-input-wrapper">
+                  <span class="phone-prefix">+233</span>
+                  <input
+                    type="tel"
+                    id="recipient-phone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="24 000 0000"
+                    maxlength="9"
+                    pattern="[0-9]{9}"
+                    autocomplete="tel-national"
+                    aria-describedby="phone-hint phone-error"
+                    required
+                  />
+                </div>
+                <span id="phone-hint" class="td-muted" style="font-size: var(--text-xs);">Enter the number that will receive the data. 9 digits without leading 0.</span>
+                <span id="phone-error" class="form-error" role="alert" aria-live="assertive" hidden></span>
+              </div>
+
+              <!-- Privacy note -->
+              <div class="alert alert-info" style="margin-bottom: var(--space-5);">
+                <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                <span>Your phone number will be masked in all communications for your privacy.</span>
+              </div>
+
+              <!-- Selected bundle hidden inputs -->
+              <input type="hidden" id="input-network" name="network" />
+              <input type="hidden" id="input-bundle-id" name="bundleId" />
+              <input type="hidden" id="input-price" name="price" />
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="pay-btn" disabled>
+                <span class="btn-text">Pay Securely with Paystack</span>
+                <span class="spinner" style="display:none;" aria-hidden="true"></span>
+              </button>
+
+              <p class="text-center td-muted" style="font-size: var(--text-xs); margin-top: var(--space-3);">
+                By proceeding, you agree to our
+                <a href="terms.html" style="color: var(--green-500);">Terms of Service</a> and
+                <a href="refund-policy.html" style="color: var(--green-500);">Refund Policy</a>.
+              </p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+    <div class="modal">
+      <div style="text-align:center; padding: var(--space-4) 0;">
+        <div class="status-icon-lg success" style="margin: 0 auto var(--space-5);" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h2 id="success-title">Payment Initiated!</h2>
+        <p style="margin-bottom: var(--space-5);">Complete your payment in the Paystack window. Your data will be delivered automatically after confirmation.</p>
+
+        <div class="order-summary-card" style="text-align:left; margin-bottom: var(--space-5);">
+          <div class="order-summary-row">
+            <span class="label">Order ID</span>
+            <span class="value" id="modal-order-id"></span>
+          </div>
+          <div class="order-summary-row">
+            <span class="label">Phone</span>
+            <span class="value" id="modal-phone-masked"></span>
+          </div>
+          <div class="order-summary-row">
+            <span class="label">Bundle</span>
+            <span class="value" id="modal-bundle"></span>
+          </div>
+        </div>
+
+        <div class="alert alert-warning" style="margin-bottom: var(--space-5);">
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
+          <span>Save your Order ID to track your order later.</span>
+        </div>
+
+        <a href="track.html" class="btn btn-outline btn-full">Track This Order</a>
+        <button class="btn btn-ghost btn-full" style="margin-top: var(--space-3);" onclick="document.getElementById('success-modal').hidden=true; document.getElementById('success-modal').classList.remove('active');">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo-text">PRIMEBUNDLE</a>
+          <p>Fast, secure, and reliable data bundle purchases across Ghana.</p>
+          <div class="footer-trust">
+            <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Paystack Secured</span>
+            <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Privacy Protected</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="buy.html">Buy Data</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="refund-policy.html">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <a href="mailto:primebundleservices@gmail.com" style="color:var(--green-500);">primebundleservices@gmail.com</a></div>
+          <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mon - Fri, 8am - 6pm GMT</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Primebundle. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refund-policy.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<div id="toast-container" role="alert" aria-live="polite"></div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/233595026870?text=Hi%20PrimeBundle%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp" style="
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
+  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 32 32" fill="white">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.496.654 4.843 1.8 6.876L2 30l7.312-1.774A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.46 11.46 0 0 1-5.847-1.6l-.42-.25-4.34 1.052 1.087-4.22-.274-.433A11.46 11.46 0 0 1 4.5 16C4.5 9.596 9.596 4.5 16 4.5S27.5 9.596 27.5 16 22.404 27.5 16 27.5zm6.29-8.44c-.344-.172-2.04-1.006-2.356-1.12-.316-.115-.546-.172-.776.172-.23.344-.89 1.12-1.09 1.35-.2.23-.4.258-.744.086-.344-.172-1.452-.535-2.767-1.707-1.022-.912-1.713-2.037-1.913-2.381-.2-.344-.021-.53.15-.7.154-.153.344-.4.516-.6.172-.2.23-.344.344-.574.115-.23.058-.43-.029-.6-.086-.172-.776-1.87-1.063-2.562-.28-.673-.564-.582-.776-.592l-.66-.011c-.23 0-.6.086-.915.43s-1.2 1.17-1.2 2.854 1.228 3.31 1.4 3.54c.172.23 2.417 3.69 5.858 5.172.819.354 1.458.565 1.956.722.822.261 1.57.224 2.161.136.66-.099 2.04-.834 2.327-1.638.287-.804.287-1.493.2-1.638-.086-.143-.316-.23-.66-.4z"/>
+  </svg>
+</a>
+
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/buy.js"></script>
+</body>
+</html>

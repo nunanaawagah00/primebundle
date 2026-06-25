@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Chat Centre — Primebundle Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+  <style>
+    /* ── CHAT SPECIFIC STYLES ── */
+    .chat-wrap {
+      display: flex;
+      height: calc(100vh - var(--header-h));
+      overflow: hidden;
+    }
+
+    /* LEFT: conversation list */
+    .chat-left {
+      width: 280px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .chat-left-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-left-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .new-btn {
+      padding: 5px 14px;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* New convo panel */
+    .new-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-bottom: 2px solid var(--green-500);
+      background: var(--surface);
+    }
+
+    .new-panel.open { display: flex; }
+
+    .new-panel h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .pick-list {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .pick-item .pick-checkbox {
+      display: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green-500); color: #fff; font-size: 0.7rem;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pick-item.selected .pick-checkbox { display: flex; }
+    .pick-item.selected { background: var(--success-bg); border-left: 3px solid var(--green-500); }
+    .pick-item:hover, .pick-item.selected {
+      border-color: var(--green-500);
+      background: var(--gradient-soft);
+    }
+
+    .pick-av {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .pick-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+    .pick-role { font-size: 0.7rem; color: var(--text-muted); }
+
+    .new-panel-btns {
+      display: flex; gap: 8px; justify-content: flex-end;
+    }
+
+    .btn-cancel-sm {
+      padding: 7px 14px; border: 1px solid var(--border);
+      background: transparent; border-radius: 7px;
+      cursor: pointer; font-size: 0.82rem; color: var(--text-primary);
+    }
+
+    .btn-start-sm {
+      padding: 7px 16px; background: var(--gradient);
+      color: #fff; border: none; border-radius: 7px;
+      cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* Tabs */
+    .chat-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-tab {
+      flex: 1; padding: 9px 8px;
+      font-size: 0.78rem; font-weight: 600;
+      text-align: center; cursor: pointer;
+      border: none; background: transparent;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .chat-tab.active {
+      color: var(--green-600);
+      border-bottom-color: var(--green-500);
+    }
+
+    .chat-search {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-search input {
+      width: 100%; padding: 8px 12px;
+      border-radius: 20px; border: 1px solid var(--border);
+      background: var(--bg-alt); color: var(--text-primary);
+      font-size: 0.82rem; outline: none;
+    }
+
+    .chat-search input:focus { border-color: var(--green-500); }
+
+    .convo-list { flex: 1; overflow-y: auto; }
+
+    .convo-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s;
+    }
+
+    .convo-item:hover { background: var(--bg-alt); }
+    .convo-item.active { background: var(--gradient-soft); border-left-color: var(--green-500); }
+
+    .convo-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .convo-info { flex: 1; min-width: 0; }
+
+    .convo-name {
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .convo-preview {
+      font-size: 0.75rem; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .convo-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .convo-time { font-size: 0.7rem; color: var(--text-muted); }
+
+    .unread-badge {
+      background: var(--green-500); color: #fff;
+      border-radius: 10px; padding: 1px 6px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+
+    /* MIDDLE: messages */
+    .chat-mid {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .chat-empty-state {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--text-muted); text-align: center; gap: 10px; padding: 40px;
+    }
+
+    .chat-empty-state img { width: 48px; height: 48px; opacity: 0.3; }
+    .chat-empty-state strong { font-size: 1rem; color: var(--text-primary); }
+
+    .chat-active { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+
+    .chat-msg-header {
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); flex-shrink: 0;
+    }
+
+    .chat-msg-header-av {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff;
+    }
+
+    .chat-msg-header-name { font-size: 0.95rem; font-weight: 700; }
+    .chat-msg-header-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    .messages-area {
+      flex: 1; overflow-y: auto;
+      padding: 20px; display: flex; flex-direction: column; gap: 4px;
+    }
+
+    .date-div {
+      text-align: center; font-size: 0.72rem;
+      color: var(--text-muted); margin: 10px 0;
+    }
+
+    /* ── WhatsApp-style message bubbles ── */
+    .msg-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      margin-bottom: 4px;
+      padding: 0 8px;
+    }
+    .msg-row.own {
+      flex-direction: row-reverse;
+      justify-content: flex-start;
+    }
+    .msg-row:not(.own) {
+      justify-content: flex-start;
+    }
+
+    /* Hide avatar for own messages (WhatsApp style) */
+    .msg-row.own .msg-av { display: none; }
+
+    .msg-av {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700; color: #fff; flex-shrink: 0;
+      margin-bottom: 2px;
+    }
+
+    .msg-bubble-wrap { display: flex; flex-direction: column; max-width: 68%; }
+    .msg-row.own .msg-bubble-wrap { align-items: flex-end; }
+    .msg-row:not(.own) .msg-bubble-wrap { align-items: flex-start; }
+
+    .msg-bubble {
+      padding: 9px 13px 7px 13px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      word-break: break-word;
+      position: relative;
+    }
+
+    /* Received bubble — left side, gray */
+    .msg-row:not(.own) .msg-bubble {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 0px 18px 18px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sent bubble — right side, brand gradient */
+    .msg-row.own .msg-bubble {
+      background: var(--gradient);
+      color: #fff;
+      border-radius: 18px 18px 0px 18px;
+      box-shadow: var(--shadow-green);
+    }
+
+    .msg-sender {
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--green-600); margin-bottom: 3px;
+      padding: 0 2px;
+    }
+
+    /* Time + tick row inside bubble */
+    .msg-meta {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 3px; margin-top: 3px;
+    }
+    .msg-time {
+      font-size: 0.63rem;
+      color: rgba(255,255,255,0.75);
+      white-space: nowrap;
+    }
+    .msg-row:not(.own) .msg-time { color: var(--text-muted); }
+
+    /* Input */
+    .chat-input-wrap {
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      background: var(--surface); flex-shrink: 0;
+    }
+
+    .file-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+
+    .file-chip {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 10px; background: var(--bg-alt);
+      border: 1px solid var(--border); border-radius: 16px;
+      font-size: 0.74rem; color: var(--text-primary);
+    }
+
+    .file-chip-rm { cursor: pointer; color: #ef4444; font-weight: 700; }
+
+    .input-row { display: flex; align-items: flex-end; gap: 8px; }
+
+    .attach-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: none; background: transparent; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); flex-shrink: 0;
+    }
+
+    .attach-btn:hover { background: var(--bg-alt); }
+
+    .textarea-wrap {
+      flex: 1; background: var(--bg-alt);
+      border: 1px solid var(--border); border-radius: 22px;
+      padding: 9px 16px; transition: border 0.2s;
+    }
+
+    .textarea-wrap:focus-within { border-color: var(--green-500); }
+
+    #chat-input {
+      width: 100%; border: none; background: transparent;
+      color: var(--text-primary); font-size: 0.875rem;
+      font-family: inherit; resize: none; outline: none;
+      max-height: 120px; min-height: 22px; line-height: 1.5;
+    }
+
+    .send-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: none; background: var(--gradient); color: #fff;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: var(--shadow-green);
+    }
+
+    .send-btn:hover { opacity: 0.88; }
+    .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* RIGHT: email panel */
+    .chat-right {
+      width: 340px; flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-right.visible { display: flex; }
+
+    .email-hdr {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .email-hdr img { width: 18px; height: 18px; }
+
+    .email-tabs { display: flex; border-bottom: 1px solid var(--border); }
+
+    .email-tab {
+      flex: 1; padding: 9px; font-size: 0.75rem; font-weight: 600;
+      text-align: center; cursor: pointer; border: none;
+      background: transparent; color: var(--text-muted);
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+
+    .email-tab.active { color: var(--green-600); border-bottom-color: var(--green-500); }
+
+    .email-view { display: none; flex: 1; flex-direction: column; overflow-y: auto; padding: 14px; gap: 10px; }
+    .email-view.active { display: flex; }
+
+    .ef { display: flex; flex-direction: column; gap: 4px; }
+
+    .ef label {
+      font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    .ef input, .ef select, .ef textarea {
+      padding: 8px 11px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--bg-alt);
+      color: var(--text-primary); font-size: 0.82rem;
+      font-family: inherit; outline: none;
+    }
+
+    .ef input:focus, .ef select:focus, .ef textarea:focus { border-color: var(--green-500); }
+    .ef textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+    .email-send-btn {
+      padding: 10px; background: var(--gradient); color: #fff;
+      border: none; border-radius: 8px; font-size: 0.875rem;
+      font-weight: 600; cursor: pointer;
+    }
+
+    .email-send-btn:hover { opacity: 0.9; }
+
+    #email-status { font-size: 0.78rem; text-align: center; min-height: 18px; }
+
+    .thread-list-wrap { flex: 1; overflow-y: auto; }
+
+    .thread-item {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: background 0.15s;
+    }
+
+    .thread-item:hover { background: var(--bg-alt); }
+
+    .thread-subj { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
+    .thread-to { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+    .thread-detail-wrap { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+    .email-msg-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+
+    .email-msg-card-hdr {
+      padding: 7px 12px; background: var(--bg-alt);
+      font-size: 0.73rem; color: var(--text-muted);
+      display: flex; justify-content: space-between;
+    }
+
+    .email-msg-card-body {
+      padding: 10px 12px; font-size: 0.82rem;
+      line-height: 1.6; color: var(--text-primary); white-space: pre-wrap;
+    }
+
+    .reply-area { padding: 10px; border-top: 1px solid var(--border); }
+
+    .reply-input {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--bg-alt); color: var(--text-primary);
+      font-size: 0.82rem; font-family: inherit; resize: none; outline: none;
+      min-height: 65px; margin-bottom: 8px;
+    }
+
+    .reply-input:focus { border-color: var(--green-500); }
+
+    /* image lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.9); z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+
+    .lightbox-x {
+      position: absolute; top: 16px; right: 20px;
+      color: #fff; font-size: 1.4rem; cursor: pointer;
+      background: rgba(255,255,255,0.1); border: none;
+      border-radius: 50%; width: 34px; height: 34px;
+    }
+
+    /* file msg */
+    .msg-file {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; background: rgba(0,0,0,0.08);
+      border-radius: 10px; text-decoration: none; color: inherit; margin-top: 4px;
+    }
+
+    .msg-row.own .msg-file { background: rgba(255,255,255,0.15); }
+    .msg-file-name { font-size: 0.8rem; font-weight: 600; }
+    .msg-file-size { font-size: 0.68rem; opacity: 0.7; }
+
+    @media (max-width: 900px) { .chat-right { display: none !important; } }
+
+    /* Email bottom sheet on mobile */
+    .email-sheet {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.18);
+      z-index: 300;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 0 0 env(safe-area-inset-bottom,16px);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    .email-sheet.open { display: block; transform: translateY(0); }
+    .email-sheet-handle {
+      width: 40px; height: 4px; background: var(--border);
+      border-radius: 2px; margin: 12px auto 8px;
+    }
+    .email-sheet-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4); z-index: 299;
+    }
+    .email-sheet-overlay.active { display: block; }
+
+    @media (max-width: 900px) {
+      .email-mobile-btn { display: flex !important; }
+    }
+
+    /* Mobile chat layout */
+    @media (max-width: 768px) {
+      .chat-wrap { position: relative; overflow: hidden; }
+
+      /* Conversation list slides in from left as a drawer */
+      .chat-left {
+        position: absolute;
+        top: 0; left: 0;
+        width: 85%;
+        max-width: 300px;
+        height: 100%;
+        z-index: 60;
+        transform: translateX(-110%);
+        transition: transform 0.3s ease;
+        box-shadow: none;
+      }
+      .chat-left.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+      }
+
+      /* Chat mid fills full width on mobile */
+      .chat-mid {
+        flex: 1; min-width: 0;
+        display: flex; flex-direction: column;
+        height: 100%; overflow: hidden;
+        width: 100%;
+      }
+      .chat-active {
+        display: none; flex-direction: column;
+        flex: 1; height: 100%; overflow: hidden;
+        min-height: 0;
+      }
+      .chat-active.visible {
+        display: flex !important;
+      }
+      .messages-area { flex: 1; overflow-y: auto; min-height: 0; }
+      .chat-input-wrap { flex-shrink: 0; position: relative; z-index: 1; }
+
+      /* Overlay behind conversation drawer */
+      .chat-drawer-overlay {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 59;
+      }
+      .chat-drawer-overlay.active { display: block; }
+
+      /* Show the conversations toggle button on mobile */
+      .chat-convos-btn { display: flex !important; }
+
+      /* Back button inside chat-mid header on mobile */
+      .chat-back-btn { display: flex !important; }
+    }
+
+    /* Conversations toggle button (hidden on desktop) */
+    .chat-convos-btn {
+      display: none;
+      align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .chat-convos-btn:hover { background: var(--border); }
+
+    /* Back button in message header (hidden on desktop) */
+    .chat-back-btn {
+      display: none;
+      align-items: center; justify-content: center;
+      width: 32px; height: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="admin-sidebar" role="navigation">
+    <div class="sidebar-logo">
+      <a href="dashboard.html">
+        <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+      </a>
+    </div>
+        <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/dashboard.svg" alt=""></span>Dashboard</a>
+      <a href="orders.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/orders.svg" alt=""></span>Orders<span class="nav-badge" id="pending-orders-count" style="display:none">0</span></a>
+      <a href="refunds.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/refunds.svg" alt=""></span>Refunds</a>
+      <a href="reconciliation.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/reconciliation.svg" alt=""></span>Reconciliation</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Reports</div>
+      <a href="audit-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/audit-logs.svg" alt=""></span>Audit Logs</a>
+      <a href="delivery-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/delivery-logs.svg" alt=""></span>Delivery Logs</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Communication</div>
+      <a href="chat.html" class="sidebar-link active" aria-current="page"><span class="nav-icon"><img src="../assets/icons/chat.svg" alt=""></span>Chat Centre</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);" id="owner-nav-label">Owner</div>
+      <a href="admin-users.html" class="sidebar-link" id="nav-admin-users"><span class="nav-icon"><img src="../assets/icons/users.svg" alt=""></span>Admin Users</a>
+      <a href="settings.html" class="sidebar-link" id="nav-settings"><span class="nav-icon"><img src="../assets/icons/settings.svg" alt=""></span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user" role="button" tabindex="0">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Admin</div>
+          <div class="user-role" id="user-role">Admin</div>
+        </div>
+        <span style="color:var(--text-muted);font-size:var(--text-xs);">▾</span>
+      </div>
+      <div class="action-menu" id="user-dropdown">
+        <button class="action-menu-item" onclick="window.location.href='settings.html'"><span class="item-icon"><img src="../assets/icons/settings.svg" alt=""></span>Settings</button>
+        <button class="action-menu-item danger" id="logout-btn"><span class="item-icon"><img src="../assets/icons/sign-out.svg" alt=""></span>Sign Out</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><img src="../assets/icons/menu.svg" alt="Menu" style="width:20px;height:20px;"/></button>
+        <button class="chat-convos-btn" id="chat-convos-btn" aria-label="Show conversations" title="Conversations">
+          <img src="../assets/icons/chat.svg" alt="" style="width:18px;height:18px;">
+        </button>
+        <div>
+          <div class="topbar-title-wrap"><div class="topbar-title">Chat Centre</div>
+          <div class="topbar-breadcrumb">Messages &amp; email</div></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" id="notif-btn" aria-label="Notifications" style="position:relative;">
+          <img src="../assets/icons/bell.svg" alt="" style="width:18px;height:18px;" onerror="this.outerHTML='🔔'"><span class="topbar-notif-dot" id="notif-dot" style="display:none;"></span>
+        </button>
+        <button class="topbar-icon-btn email-mobile-btn" id="email-mobile-btn" aria-label="Email" title="Email" style="display:none;">
+          <img src="../assets/icons/email.svg" alt="Email" style="width:18px;height:18px;">
+        </button>
+        <button class="theme-toggle topbar-icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+          <img class="theme-icon-dark" src="../assets/icons/dark-mode.svg" alt="Dark" style="width:20px;height:20px;" />
+          <img class="theme-icon-light" src="../assets/icons/light-mode.svg" alt="Light" style="width:20px;height:20px;display:none;" />
+        </button>
+      </div>
+    </header>
+
+    <!-- CHAT BODY -->
+    <div class="chat-wrap">
+      <!-- Mobile drawer overlay -->
+      <div class="chat-drawer-overlay" id="chat-drawer-overlay"></div>
+
+      <!-- LEFT: conversations -->
+      <div class="chat-left" id="chat-left">
+        <div class="chat-left-header">
+          <h2>Messages</h2>
+          <button class="new-btn" id="new-btn">+ New</button>
+        </div>
+
+        <!-- New conversation panel -->
+        <div class="new-panel" id="new-panel">
+          <h3>Start a New Chat</h3>
+          <!-- Tabs -->
+          <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:12px;">
+            <button class="new-type-tab" data-ntype="direct" style="flex:1;padding:8px 4px;font-size:0.78rem;font-weight:600;background:none;border:none;border-bottom:2px solid var(--green-500);color:var(--green-600);cursor:pointer;">Direct</button>
+            <button class="new-type-tab" data-ntype="group" id="group-tab-btn" style="flex:1;padding:8px 4px;font-size:0.78rem;font-weight:600;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-muted);cursor:pointer;display:none;">Group Chat</button>
+          </div>
+          <!-- Group name (group only) -->
+          <div id="group-name-wrap" style="display:none;margin-bottom:10px;">
+            <label style="font-size:0.72rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;letter-spacing:.05em;">GROUP NAME</label>
+            <input type="text" id="group-name-input" placeholder="e.g. Support Team" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-alt);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;"/>
+          </div>
+          <!-- Pick list -->
+          <div id="pick-label" style="font-size:0.72rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;letter-spacing:.05em;">SELECT ADMIN</div>
+          <div class="pick-list" id="pick-list" style="max-height:200px;overflow-y:auto;">
+            <div style="text-align:center;color:var(--text-muted);font-size:0.82rem;padding:10px;">Loading…</div>
+          </div>
+          <div id="group-selected-count" style="font-size:0.75rem;color:var(--green-600);font-weight:600;margin-top:6px;min-height:18px;"></div>
+          <div class="new-panel-btns" style="margin-top:10px;">
+            <button class="btn-cancel-sm" id="cancel-new">Cancel</button>
+            <button class="btn-start-sm" id="start-chat-btn">Start Chat</button>
+          </div>
+        </div>
+
+        <div class="chat-tabs">
+          <button class="chat-tab active" data-tab="direct">Direct</button>
+          <button class="chat-tab" data-tab="group">Groups</button>
+        </div>
+        <div class="chat-search">
+          <input type="search" id="convo-search" placeholder="Search…" />
+        </div>
+        <div class="convo-list" id="convo-list">
+          <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.82rem;">Loading…</div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: messages -->
+      <div class="chat-mid">
+        <div class="chat-empty-state" id="chat-empty">
+          <img src="../assets/icons/chat.svg" alt="" />
+          <strong>Select a conversation</strong>
+          <span style="font-size:0.82rem;">Choose one on the left or click + New</span>
+        </div>
+
+        <div class="chat-active" id="chat-active">
+          <div class="chat-msg-header">
+            <button class="chat-back-btn" id="chat-back-btn" aria-label="Back to conversations">&#8592;</button>
+            <div class="chat-msg-header-av" id="hdr-av">?</div>
+            <div>
+              <div class="chat-msg-header-name" id="hdr-name">—</div>
+              <div class="chat-msg-header-sub" id="hdr-sub">—</div>
+            </div>
+          </div>
+          <div class="messages-area" id="messages-area"></div>
+          <div class="chat-input-wrap">
+            <div class="file-strip" id="file-strip"></div>
+            <div class="input-row">
+              <button class="attach-btn" id="attach-btn"><img src="../assets/icons/attach.svg" alt="Attach" style="width:18px;height:18px;" onerror="this.outerHTML='📎'"/></button>
+              <input type="file" id="file-input" multiple style="display:none;" />
+              <div class="textarea-wrap">
+                <textarea id="chat-input" rows="1" placeholder="Type a message…"></textarea>
+              </div>
+              <button class="send-btn" id="send-btn"><img src="../assets/icons/send.svg" alt="Send" style="width:18px;height:18px;" onerror="this.outerHTML='➤'"/></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: email (owner only) -->
+      <div class="chat-right" id="chat-right">
+        <div class="email-hdr">
+          <img src="../assets/icons/email.svg" alt="" /> Email
+        </div>
+        <div class="email-tabs">
+          <button class="email-tab active" data-etab="compose">Compose</button>
+          <button class="email-tab" data-etab="threads">Threads</button>
+        </div>
+
+        <!-- Compose -->
+        <div class="email-view active" id="ev-compose">
+          <div class="ef">
+            <label>To</label>
+            <input type="email" id="e-to" placeholder="email@example.com" />
+          </div>
+          <div class="ef">
+            <label>Recipient Type</label>
+            <select id="e-type">
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="ef">
+            <label>Subject</label>
+            <input type="text" id="e-subject" placeholder="Subject" />
+          </div>
+          <div class="ef">
+            <label>Message</label>
+            <textarea id="e-body" placeholder="Write your message…"></textarea>
+          </div>
+          <button class="email-send-btn" id="e-send-btn">Send Email</button>
+          <div id="email-status"></div>
+        </div>
+
+        <!-- Threads list -->
+        <div class="email-view" id="ev-threads" style="padding:0;">
+          <div class="thread-list-wrap" id="thread-list"></div>
+        </div>
+
+        <!-- Thread detail -->
+        <div class="email-view" id="ev-detail" style="padding:0;flex-direction:column;">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;">
+            <button id="back-to-threads" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--text-primary);">←</button>
+            <span id="detail-subject" style="font-size:0.85rem;font-weight:700;"></span>
+          </div>
+          <div class="thread-detail-wrap" id="detail-msgs"></div>
+          <div class="reply-area">
+            <textarea class="reply-input" id="reply-input" placeholder="Write a reply…"></textarea>
+            <button class="email-send-btn" id="reply-btn">Send Reply</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /chat-wrap -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-x" id="lightbox-x">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<div id="toast-container" role="alert" aria-live="polite"></div>
+
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+'use strict';
+
+var S = {
+  user: null, isOwner: false,
+  convos: [], activeId: null, activeTab: 'direct',
+  files: [], threads: [], activeThread: null
+};
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', async function () {
+
+  /* ── LOAD PROFILE PICTURE ── */
+  (function loadAvatar() {
+    var sidebarAv = document.getElementById('user-avatar');
+    if (!sidebarAv) return;
+    try {
+      var saved = localStorage.getItem('pb_admin_avatar');
+      if (saved) {
+        sidebarAv.style.backgroundImage = 'url(' + saved + ')';
+        sidebarAv.style.backgroundSize = 'cover';
+        sidebarAv.style.backgroundPosition = 'center';
+        sidebarAv.textContent = '';
+      }
+    } catch(e) {}
+  })();
+
+  /* ── EMAIL BOTTOM SHEET (mobile) ── */
+  var emailMobileBtn    = document.getElementById('email-mobile-btn');
+  var emailSheet        = document.getElementById('email-sheet');
+  var emailSheetOverlay = document.getElementById('email-sheet-overlay');
+
+  function openEmailSheet()  { if (emailSheet) { emailSheet.classList.add('open'); emailSheetOverlay.classList.add('active'); } }
+  function closeEmailSheet() { if (emailSheet) { emailSheet.classList.remove('open'); emailSheetOverlay.classList.remove('active'); } }
+
+  if (emailMobileBtn)    emailMobileBtn.addEventListener('click', openEmailSheet);
+  if (emailSheetOverlay) emailSheetOverlay.addEventListener('click', closeEmailSheet);
+
+  // Email sheet tabs
+  document.querySelectorAll('[data-setab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('[data-setab]').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var tab = btn.dataset.setab;
+      document.getElementById('sev-compose').style.display = tab === 'compose' ? 'block' : 'none';
+      document.getElementById('sev-threads').style.display = tab === 'threads' ? 'block' : 'none';
+      if (tab === 'threads') loadEmailSheetThreads();
+    });
+  });
+
+  // Email sheet send
+  var seSendBtn = document.getElementById('se-send-btn');
+  if (seSendBtn) {
+    seSendBtn.addEventListener('click', async function() {
+      var to      = (document.getElementById('se-to').value || '').trim();
+      var name    = (document.getElementById('se-name').value || '').trim();
+      var subject = (document.getElementById('se-subject').value || '').trim();
+      var body    = (document.getElementById('se-body').value || '').trim();
+      var btn     = seSendBtn;
+      var btnText = btn.querySelector('.btn-text');
+      var spinner = btn.querySelector('.spinner');
+
+      if (!to || !subject || !body) { showToast('Please fill in To, Subject and Message.', 'error'); return; }
+      btn.disabled = true; btnText.textContent = 'Sending…'; spinner.style.display = 'inline-block';
+      try {
+        await apiRequest('/api/chat/email-threads', { method: 'POST', body: { to, toName: name, subject, body, recipientType: 'customer' } });
+        showToast('Email sent!', 'success');
+        document.getElementById('se-to').value = '';
+        document.getElementById('se-name').value = '';
+        document.getElementById('se-subject').value = '';
+        document.getElementById('se-body').value = '';
+        closeEmailSheet();
+      } catch(e) {
+        showToast(e.message || 'Could not send email.', 'error');
+      } finally {
+        btn.disabled = false; btnText.textContent = 'Send Email'; spinner.style.display = 'none';
+      }
+    });
+  }
+
+  async function loadEmailSheetThreads() {
+    var list = document.getElementById('se-threads-list');
+    if (!list) return;
+    list.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;text-align:center;padding:20px;">Loading…</div>';
+    try {
+      var d = await apiRequest('/api/chat/email-threads');
+      var threads = d.threads || [];
+      if (!threads.length) { list.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;text-align:center;padding:20px;">No email threads yet.</div>'; return; }
+      list.innerHTML = threads.map(function(t) {
+        return '<div style="padding:10px 0;border-bottom:1px solid var(--border);">' +
+          '<div style="font-weight:600;font-size:0.85rem;">' + escapeHtml(t.subject || 'No subject') + '</div>' +
+          '<div style="font-size:0.75rem;color:var(--text-muted);">' + escapeHtml(t.recipientEmail || '') + '</div>' +
+        '</div>';
+      }).join('');
+    } catch(e) {
+      list.innerHTML = '<div style="color:var(--error);font-size:0.85rem;text-align:center;padding:20px;">Failed to load threads.</div>';
+    }
+  }
+
+  /* ── MOBILE CHAT DRAWER ── */
+  var chatLeft      = document.getElementById('chat-left');
+  var drawerOverlay = document.getElementById('chat-drawer-overlay');
+  var convoBtn      = document.getElementById('chat-convos-btn');
+  var backBtn       = document.getElementById('chat-back-btn');
+
+  function openChatDrawer()  { if (chatLeft) chatLeft.classList.add('open'); if (drawerOverlay) drawerOverlay.classList.add('active'); }
+  function closeChatDrawer() { if (chatLeft) chatLeft.classList.remove('open'); if (drawerOverlay) drawerOverlay.classList.remove('active'); }
+  function isMobile()        { return window.innerWidth <= 768; }
+
+  if (convoBtn)      convoBtn.addEventListener('click', function() { chatLeft.classList.contains('open') ? closeChatDrawer() : openChatDrawer(); });
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeChatDrawer);
+  if (backBtn)       backBtn.addEventListener('click', openChatDrawer);
+
+  // Open drawer on load so user sees conversations on mobile
+  if (isMobile()) openChatDrawer();
+
+  try {
+    var d = await apiRequest('/api/admin/me');
+    S.user = d.admin;
+    S.isOwner = d.admin.role === 'owner';
+    document.getElementById('user-name').textContent = d.admin.name || d.admin.email;
+    document.getElementById('user-role').textContent = S.isOwner ? 'Ultimate Admin' : 'Admin';
+    var _chatInitials = (d.admin.name || d.admin.email)[0].toUpperCase();
+    var _chatKey = 'pb_avatar_' + (d.admin._id || d.admin.email);
+    var _chatPic = d.admin.avatarBase64 || (() => { try { return localStorage.getItem(_chatKey); } catch(e) { return null; } })();
+    if (d.admin.avatarBase64) { try { localStorage.setItem(_chatKey, d.admin.avatarBase64); } catch(e) {} }
+    var _chatAv = document.getElementById('user-avatar');
+    if (_chatAv) {
+      if (_chatPic) {
+        _chatAv.innerHTML = '';
+        _chatAv.style.backgroundImage = 'url(' + _chatPic + ')';
+        _chatAv.style.backgroundSize = 'cover';
+        _chatAv.style.backgroundPosition = 'center';
+        _chatAv.style.color = 'transparent';
+      } else {
+        _chatAv.innerHTML = '';
+        _chatAv.style.backgroundImage = '';
+        _chatAv.style.color = '';
+        _chatAv.textContent = _chatInitials;
+      }
+    }
+
+    if (S.isOwner) {
+      document.getElementById('chat-right').classList.add('visible');
+      // Show email button on mobile for owners
+      var emailBtn = document.getElementById('email-mobile-btn');
+      if (emailBtn) emailBtn.style.setProperty('display', 'flex', 'important');
+      loadThreads();
+    }
+
+    if (!S.isOwner) {
+      var ol = document.getElementById('owner-nav-label');
+      var au = document.getElementById('nav-admin-users');
+      var st = document.getElementById('nav-settings');
+      if (ol) ol.style.display = 'none';
+      if (au) au.style.display = 'none';
+      if (st) st.style.display = 'none';
+    }
+  } catch (e) {
+    window.location.href = '/admin/login.html';
+    return;
+  }
+
+  loadConvos();
+  wireInput();
+  wireNewPanel();
+  wireTabs();
+  wireEmail();
+  wireFiles();
+
+  setInterval(function () {
+    loadConvos(false);
+    if (S.activeId) loadMessages(S.activeId, false);
+  }, 15000);
+});
+
+/* ── CONVERSATIONS ── */
+async function loadConvos(show) {
+  try {
+    var d = await apiRequest('/api/chat/conversations');
+    S.convos = d.conversations || [];
+    renderConvos();
+  } catch (e) { console.error(e); }
+}
+
+function renderConvos() {
+  var list = document.getElementById('convo-list');
+  var q = document.getElementById('convo-search').value.toLowerCase();
+  var items = S.convos.filter(function (c) {
+    if (S.activeTab === 'direct') return c.type === 'direct';
+    if (S.activeTab === 'group') return c.type === 'group';
+    return true;
+  });
+  if (q) items = items.filter(function (c) { return getName(c).toLowerCase().includes(q); });
+
+  if (!items.length) {
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.82rem;">No conversations.<br>Click <b>+ New</b> to start one.</div>';
+    return;
+  }
+
+  list.innerHTML = items.map(function (c) {
+    var name = getName(c);
+    var preview = c.lastMessage ? escapeHtml(c.lastMessage.text || '') : 'No messages yet';
+    var time = c.lastActivity ? fmtTime(new Date(c.lastActivity)) : '';
+    var unread = c.unreadCount || 0;
+    var active = S.activeId === String(c._id);
+    return '<div class="convo-item' + (active ? ' active' : '') + '" data-id="' + c._id + '">' +
+      '<div class="convo-av">' + name[0].toUpperCase() + '</div>' +
+      '<div class="convo-info">' +
+        '<div class="convo-name">' + escapeHtml(name) + '</div>' +
+        '<div class="convo-preview">' + preview + '</div>' +
+      '</div>' +
+      '<div class="convo-meta">' +
+        '<div class="convo-time">' + time + '</div>' +
+        (unread ? '<div class="unread-badge">' + unread + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  list.querySelectorAll('.convo-item').forEach(function (el) {
+    el.addEventListener('click', function () { openConvo(el.dataset.id); });
+  });
+}
+
+function getName(c) {
+  if (c.type === 'group') return c.name || 'Group Chat';
+  if (!c.participants) return 'Unknown';
+  var other = c.participants.find(function (p) { return String(p._id) !== String(S.user._id); });
+  return (other && (other.name || other.email)) || 'Unknown';
+}
+
+function openConvo(id) {
+  S.activeId = id;
+  // On mobile, close the conversation drawer when a chat is selected
+  if (window.innerWidth <= 768) {
+    var cl = document.getElementById('chat-left');
+    var ov = document.getElementById('chat-drawer-overlay');
+    if (cl) cl.classList.remove('open');
+    if (ov) ov.classList.remove('active');
+  }
+  document.querySelectorAll('.convo-item').forEach(function (el) {
+    el.classList.toggle('active', el.dataset.id === id);
+  });
+  var c = S.convos.find(function (x) { return String(x._id) === id; });
+  if (c) {
+    var name = getName(c);
+    document.getElementById('hdr-av').textContent = name[0].toUpperCase();
+    document.getElementById('hdr-name').textContent = name;
+    var other = c.participants && c.participants.find(function (p) { return String(p._id) !== String(S.user._id); });
+    document.getElementById('hdr-sub').textContent = other ? (other.role === 'owner' ? 'Ultimate Admin' : 'Admin') : '';
+  }
+  document.getElementById('chat-empty').style.display = 'none';
+  var ca = document.getElementById('chat-active');
+  ca.style.display = 'flex';
+  loadMessages(id, true);
+  document.getElementById('chat-left').classList.remove('open');
+}
+
+/* ── MESSAGES ── */
+async function loadMessages(id, show) {
+  var area = document.getElementById('messages-area');
+  if (show) area.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">Loading…</div>';
+  try {
+    var d = await apiRequest('/api/chat/conversations/' + id + '/messages');
+    var msgs = d.messages || [];
+    if (!msgs.length) {
+      area.innerHTML = '<div style="padding:30px;text-align:center;color:var(--text-muted);">No messages yet. Say hello!</div>';
+      return;
+    }
+    var html = '', lastDate = '';
+    msgs.forEach(function (m) {
+      var own = String(m.sender) === String(S.user._id);
+      var d2 = new Date(m.createdAt);
+      var ds = d2.toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' });
+      if (ds !== lastDate) { html += '<div class="date-div">' + ds + '</div>'; lastDate = ds; }
+      var ts = d2.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      var body = '';
+      if (m.type === 'image' && m.file) {
+        body = '<img src="' + m.file.url + '" style="max-width:220px;max-height:180px;border-radius:10px;cursor:pointer;display:block;" data-lb="' + m.file.url + '" />';
+      } else if (m.type === 'file' && m.file) {
+        body = '<a class="msg-file" href="' + m.file.url + '" download="' + escapeHtml(m.file.originalName) + '" target="_blank">' +
+          '<span style="font-size:1.4rem;">📄</span>' +
+          '<div><div class="msg-file-name">' + escapeHtml(m.file.originalName) + '</div><div class="msg-file-size">' + fmtSize(m.file.size) + '</div></div>' +
+          '</a>';
+      } else {
+        body = escapeHtml(m.text || '').replace(/\n/g, '<br>');
+      }
+      html += '<div class="msg-row' + (own ? ' own' : '') + '">' +
+        '<div class="msg-av">' + (m.senderName || '?')[0].toUpperCase() + '</div>' +
+        '<div class="msg-bubble-wrap">' +
+          (!own ? '<div class="msg-sender">' + escapeHtml(m.senderName || '') + '</div>' : '') +
+          '<div class="msg-bubble">' +
+            body +
+            '<div class="msg-meta"><span class="msg-time">' + ts + '</span>' +
+            (own ? '<span style="font-size:0.6rem;color:rgba(255,255,255,0.8);margin-left:2px;">✓✓</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    area.innerHTML = html;
+    area.scrollTop = area.scrollHeight;
+    area.querySelectorAll('[data-lb]').forEach(function (img) {
+      img.addEventListener('click', function () {
+        document.getElementById('lightbox-img').src = img.dataset.lb;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+  } catch (e) {
+    area.innerHTML = '<div style="color:#ef4444;padding:20px;text-align:center;">Could not load messages.</div>';
+  }
+}
+
+/* ── SEND ── */
+function wireInput() {
+  var inp = document.getElementById('chat-input');
+  var btn = document.getElementById('send-btn');
+  inp.addEventListener('input', function () {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  btn.addEventListener('click', send);
+  document.getElementById('lightbox').addEventListener('click', function () { this.classList.remove('open'); });
+  document.getElementById('lightbox-x').addEventListener('click', function (e) { e.stopPropagation(); document.getElementById('lightbox').classList.remove('open'); });
+}
+
+async function send() {
+  if (!S.activeId) { showToast('Select a conversation first.', 'error'); return; }
+  var inp = document.getElementById('chat-input');
+  var text = inp.value.trim();
+  if (!text && !S.files.length) return;
+  var btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  try {
+    for (var i = 0; i < S.files.length; i++) {
+      var fd = new FormData();
+      fd.append('file', S.files[i]);
+      if (text && S.files.length === 1) fd.append('caption', text);
+      await fetch('/api/chat/conversations/' + S.activeId + '/files', { method: 'POST', credentials: 'include', body: fd });
+    }
+    if (text && !S.files.length) {
+      await apiRequest('/api/chat/conversations/' + S.activeId + '/messages', { method: 'POST', body: { text: text } });
+    }
+    inp.value = ''; inp.style.height = 'auto';
+    S.files = []; renderFileStrip();
+    loadMessages(S.activeId, false);
+  } catch (e) { showToast(e.message || 'Could not send.', 'error'); }
+  finally { btn.disabled = false; inp.focus(); }
+}
+
+/* ── FILES ── */
+function wireFiles() {
+  var ab = document.getElementById('attach-btn');
+  var fi = document.getElementById('file-input');
+  ab.addEventListener('click', function () { fi.click(); });
+  fi.addEventListener('change', function () {
+    S.files = S.files.concat(Array.from(fi.files));
+    renderFileStrip(); fi.value = '';
+  });
+}
+
+function renderFileStrip() {
+  var strip = document.getElementById('file-strip');
+  if (!S.files.length) { strip.innerHTML = ''; return; }
+  strip.innerHTML = S.files.map(function (f, i) {
+    return '<div class="file-chip">📎 ' + escapeHtml(f.name.slice(0, 20)) + '<span class="file-chip-rm" data-i="' + i + '">✕</span></div>';
+  }).join('');
+  strip.querySelectorAll('.file-chip-rm').forEach(function (x) {
+    x.addEventListener('click', function () { S.files.splice(+x.dataset.i, 1); renderFileStrip(); });
+  });
+}
+
+/* ── NEW PANEL ── */
+function wireNewPanel() {
+  var panel     = document.getElementById('new-panel');
+  var newBtn    = document.getElementById('new-btn');
+  var cancelBtn = document.getElementById('cancel-new');
+  var startBtn  = document.getElementById('start-chat-btn');
+  var newType   = 'direct';
+  var allAdmins = [];
+
+  async function loadAdmins() {
+    var list = document.getElementById('pick-list');
+    list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:10px;font-size:0.82rem;">Loading admins…</div>';
+    try {
+      var d = await apiRequest('/api/chat/admins');
+      allAdmins = d.admins || [];
+      renderPickList(newType === 'group');
+    } catch (e) {
+      list.innerHTML = '<div style="color:var(--error);padding:10px;font-size:0.82rem;">Could not load admins.</div>';
+    }
+  }
+
+  function renderPickList(multiSelect) {
+    var list = document.getElementById('pick-list');
+    if (!allAdmins.length) {
+      list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:10px;font-size:0.82rem;">No other admins.</div>';
+      return;
+    }
+    list.innerHTML = allAdmins.map(function(a) {
+      return '<div class="pick-item" data-id="' + a._id + '">' +
+        '<div class="pick-av">' + (a.name || a.email)[0].toUpperCase() + '</div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div class="pick-name">' + escapeHtml(a.name || a.email) + '</div>' +
+          '<div class="pick-role">' + (a.role === 'owner' ? 'Ultimate Admin' : 'Admin') + '</div>' +
+        '</div>' +
+        (multiSelect ? '<span class="pick-checkbox">✓</span>' : '') +
+      '</div>';
+    }).join('');
+
+    list.querySelectorAll('.pick-item').forEach(function(el) {
+      el.addEventListener('click', function() {
+        if (multiSelect) {
+          el.classList.toggle('selected');
+          var countEl = document.getElementById('selected-count');
+          var n = list.querySelectorAll('.pick-item.selected').length;
+          if (countEl) countEl.textContent = n ? n + ' selected' : '';
+        } else {
+          list.querySelectorAll('.pick-item').forEach(function(x){ x.classList.remove('selected'); });
+          el.classList.add('selected');
+        }
+      });
+    });
+  }
+
+  function setTab(type) {
+    newType = type;
+    document.querySelectorAll('.new-type-tab').forEach(function(t) {
+      var active = t.dataset.ntype === type;
+      t.style.borderBottomColor = active ? 'var(--green-500)' : 'transparent';
+      t.style.color = active ? 'var(--green-600)' : 'var(--text-muted)';
+    });
+    var gw = document.getElementById('group-name-wrap');
+    var pl = document.getElementById('pick-label');
+    var sc = document.getElementById('selected-count');
+    if (type === 'group') {
+      if (gw) gw.style.display = 'block';
+      if (pl) pl.textContent = 'Add members (select multiple)';
+    } else {
+      if (gw) gw.style.display = 'none';
+      if (pl) pl.textContent = 'Select admin';
+      if (sc) sc.textContent = '';
+    }
+    renderPickList(type === 'group');
+  }
+
+  document.querySelectorAll('.new-type-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() { setTab(tab.dataset.ntype); });
+  });
+
+  newBtn.addEventListener('click', async function() {
+    panel.classList.toggle('open');
+    if (!panel.classList.contains('open')) return;
+    var gtb = document.getElementById('group-tab-btn');
+    if (gtb) gtb.style.display = S.isOwner ? '' : 'none';
+    document.getElementById('group-name-input').value = '';
+    setTab('direct');
+    await loadAdmins();
+  });
+
+  cancelBtn.addEventListener('click', function() { panel.classList.remove('open'); });
+
+  startBtn.addEventListener('click', async function() {
+    startBtn.disabled = true;
+    try {
+      if (newType === 'group') {
+        var groupName = (document.getElementById('group-name-input').value || '').trim();
+        if (!groupName) { showToast('Enter a group name.', 'error'); startBtn.disabled = false; return; }
+        var sel = Array.from(document.querySelectorAll('#pick-list .pick-item.selected')).map(function(el){ return el.dataset.id; });
+        if (!sel.length) { showToast('Select at least one member.', 'error'); startBtn.disabled = false; return; }
+        var d = await apiRequest('/api/chat/conversations', { method: 'POST', body: { type: 'group', name: groupName, participants: sel } });
+        panel.classList.remove('open');
+        await loadConvos(false);
+        openConvo(String(d.conversation._id));
+      } else {
+        var picked = document.querySelector('#pick-list .pick-item.selected');
+        if (!picked) { showToast('Select an admin first.', 'error'); startBtn.disabled = false; return; }
+        var d = await apiRequest('/api/chat/conversations', { method: 'POST', body: { participantId: picked.dataset.id, type: 'direct' } });
+        panel.classList.remove('open');
+        await loadConvos(false);
+        openConvo(String(d.conversation._id));
+      }
+    } catch(e) {
+      showToast(e.message || 'Could not start conversation.', 'error');
+    } finally {
+      startBtn.disabled = false;
+    }
+  });
+}
+
+/* ── TABS ── */
+function wireTabs() {
+  document.querySelectorAll('[data-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      S.activeTab = btn.dataset.tab;
+      document.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderConvos();
+    });
+  });
+  document.getElementById('convo-search').addEventListener('input', renderConvos);
+}
+
+/* ── EMAIL ── */
+function wireEmail() {
+  document.querySelectorAll('[data-etab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-etab]').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      showEView(btn.dataset.etab);
+    });
+  });
+  document.getElementById('e-send-btn').addEventListener('click', sendEmail);
+  document.getElementById('reply-btn').addEventListener('click', sendReply);
+  document.getElementById('back-to-threads').addEventListener('click', function () {
+    document.querySelectorAll('[data-etab]').forEach(function (b) { b.classList.toggle('active', b.dataset.etab === 'threads'); });
+    showEView('threads');
+  });
+}
+
+function showEView(v) {
+  document.getElementById('ev-compose').classList.toggle('active', v === 'compose');
+  document.getElementById('ev-threads').classList.toggle('active', v === 'threads');
+  document.getElementById('ev-detail').classList.toggle('active', v === 'detail');
+}
+
+async function loadThreads() {
+  try {
+    var d = await apiRequest('/api/chat/email-threads');
+    S.threads = d.threads || [];
+    renderThreads();
+  } catch (e) {}
+}
+
+function renderThreads() {
+  var wrap = document.getElementById('thread-list');
+  if (!S.threads.length) { wrap.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:0.82rem;">No threads yet.</div>'; return; }
+  wrap.innerHTML = S.threads.map(function (t) {
+    return '<div class="thread-item" data-tid="' + t._id + '">' +
+      '<div class="thread-subj">' + escapeHtml(t.subject) + '</div>' +
+      '<div class="thread-to">To: ' + escapeHtml(t.recipientEmail) + '</div>' +
+    '</div>';
+  }).join('');
+  wrap.querySelectorAll('.thread-item').forEach(function (el) {
+    el.addEventListener('click', function () { openThread(el.dataset.tid); });
+  });
+}
+
+function openThread(id) {
+  S.activeThread = id;
+  var t = S.threads.find(function (x) { return String(x._id) === id; });
+  if (!t) return;
+  document.getElementById('detail-subject').textContent = t.subject;
+  var msgs = t.messages || [];
+  document.getElementById('detail-msgs').innerHTML = msgs.map(function (m) {
+    return '<div class="email-msg-card">' +
+      '<div class="email-msg-card-hdr"><span>' + (m.direction === 'outbound' ? '→ ' + escapeHtml(m.to) : '← ' + escapeHtml(m.from)) + '</span>' +
+      '<span>' + new Date(m.sentAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span></div>' +
+      '<div class="email-msg-card-body">' + escapeHtml(m.body || '') + '</div>' +
+    '</div>';
+  }).join('');
+  document.querySelectorAll('[data-etab]').forEach(function (b) { b.classList.remove('active'); });
+  showEView('detail');
+}
+
+async function sendEmail() {
+  var to = document.getElementById('e-to').value.trim();
+  var subj = document.getElementById('e-subject').value.trim();
+  var body = document.getElementById('e-body').value.trim();
+  var type = document.getElementById('e-type').value;
+  var status = document.getElementById('email-status');
+  if (!to || !subj || !body) { status.style.color = '#ef4444'; status.textContent = 'Fill in all fields.'; return; }
+  var btn = document.getElementById('e-send-btn');
+  btn.textContent = 'Sending…'; btn.disabled = true; status.textContent = '';
+  try {
+    await apiRequest('/api/chat/email-threads', { method: 'POST', body: { to: to, subject: subj, body: body, recipientType: type } });
+    status.style.color = 'var(--green-500)'; status.textContent = '✓ Sent!';
+    document.getElementById('e-to').value = '';
+    document.getElementById('e-subject').value = '';
+    document.getElementById('e-body').value = '';
+    loadThreads();
+  } catch (e) { status.style.color = '#ef4444'; status.textContent = e.message || 'Failed.'; }
+  finally { btn.textContent = 'Send Email'; btn.disabled = false; }
+}
+
+async function sendReply() {
+  if (!S.activeThread) return;
+  var body = document.getElementById('reply-input').value.trim();
+  if (!body) return;
+  var btn = document.getElementById('reply-btn');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  try {
+    await apiRequest('/api/chat/email-threads/' + S.activeThread + '/reply', { method: 'POST', body: { body: body } });
+    document.getElementById('reply-input').value = '';
+    showToast('Reply sent!', 'success');
+    await loadThreads();
+    openThread(S.activeThread);
+  } catch (e) { showToast(e.message || 'Failed.', 'error'); }
+  finally { btn.textContent = 'Send Reply'; btn.disabled = false; }
+}
+
+/* ── UTILS ── */
+function fmtTime(d) {
+  var diff = Date.now() - d;
+  if (diff < 60000) return 'just now';
+  if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+  if (diff < 86400000) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+}
+
+function fmtSize(b) {
+  if (!b) return '';
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(1) + ' MB';
+}
+</script>
+
+    <!-- EMAIL BOTTOM SHEET (mobile) -->
+    <div class="email-sheet-overlay" id="email-sheet-overlay"></div>
+    <div class="email-sheet" id="email-sheet">
+      <div class="email-sheet-handle"></div>
+      <div style="padding:0 16px 16px;">
+        <div class="email-hdr" style="padding:8px 0 14px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+          <img src="../assets/icons/email.svg" alt="" style="width:18px;height:18px;"/> Email Customer
+        </div>
+        <div class="email-tabs" style="margin-bottom:12px;">
+          <button class="email-tab active" data-setab="compose">Compose</button>
+          <button class="email-tab" data-setab="threads">Threads</button>
+        </div>
+        <div class="email-view active" id="sev-compose">
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="se-to" class="form-control" placeholder="To: customer@email.com" autocomplete="email"/>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="se-name" class="form-control" placeholder="Customer name (optional)"/>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="se-subject" class="form-control" placeholder="Subject"/>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <textarea id="se-body" class="form-control" rows="5" placeholder="Write your message…" style="resize:vertical;"></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" id="se-send-btn">
+            <span class="btn-text">Send Email</span>
+            <span class="spinner" style="display:none;"></span>
+          </button>
+        </div>
+        <div class="email-view" id="sev-threads" style="display:none;">
+          <div id="se-threads-list" style="color:var(--text-muted);font-size:0.85rem;text-align:center;padding:20px;">Loading…</div>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

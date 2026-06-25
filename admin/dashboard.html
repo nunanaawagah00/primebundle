@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dashboard — Primebundle Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="admin-sidebar" id="admin-sidebar" role="navigation" aria-label="Admin navigation">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <a href="dashboard.html" aria-label="Primebundle Admin Dashboard">
+        <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+        <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link active" aria-current="page"><span class="nav-icon"><img src="../assets/icons/dashboard.svg" alt=""></span>Dashboard</a>
+      <a href="orders.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/orders.svg" alt=""></span>Orders<span class="nav-badge" id="pending-orders-count" style="display:none">0</span></a>
+      <a href="refunds.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/refunds.svg" alt=""></span>Refunds</a>
+      <a href="reconciliation.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/reconciliation.svg" alt=""></span>Reconciliation</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Reports</div>
+      <a href="audit-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/audit-logs.svg" alt=""></span>Audit Logs</a>
+      <a href="delivery-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/delivery-logs.svg" alt=""></span>Delivery Logs</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Communication</div>
+      <a href="chat.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/chat.svg" alt=""></span>Chat Centre</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);" id="owner-nav-label">Owner</div>
+      <a href="admin-users.html" class="sidebar-link" id="nav-admin-users"><span class="nav-icon"><img src="../assets/icons/users.svg" alt=""></span>Admin Users</a>
+      <a href="settings.html" class="sidebar-link" id="nav-settings"><span class="nav-icon"><img src="../assets/icons/settings.svg" alt=""></span>Settings</a>
+    </nav>
+
+    <!-- User Info -->
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user" role="button" tabindex="0" aria-haspopup="true">
+        <div class="user-avatar" id="user-avatar" aria-hidden="true">A</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Admin</div>
+          <div class="user-role" id="user-role">Ultimate Admin</div>
+        </div>
+        <span aria-hidden="true" style="color: var(--text-muted); font-size: var(--text-xs);">▾</span>
+      </div>
+
+      <!-- User Dropdown -->
+      <div class="action-menu" id="user-dropdown" role="menu">
+        <button class="action-menu-item" role="menuitem" onclick="window.location.href='settings.html'">
+          <span class="item-icon"><img src="../assets/icons/settings.svg"></span> Settings
+        </button>
+        <button class="action-menu-item danger" role="menuitem" id="logout-btn">
+          <span class="item-icon"><img src="../assets/icons/sign-out.svg"></span> Sign Out
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="admin-main">
+
+    <!-- TOPBAR -->
+    <header class="admin-topbar" role="banner">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false"><img src="../assets/icons/menu.svg" alt="Menu" style="width:20px;height:20px;"/></button>
+        <div>
+          <div class="topbar-title-wrap"><div class="topbar-title">Dashboard</div>
+          <div class="topbar-breadcrumb">Welcome back, <span id="topbar-name">Admin</span></div></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" aria-label="Notifications" id="notif-btn">
+          <img src="../assets/icons/bell.svg" alt="" style="width:18px;height:18px;" onerror="this.outerHTML='🔔'">
+          <span class="topbar-notif-dot" id="notif-dot" aria-hidden="true" style="display:none;"></span>
+        </button>
+        <button class="theme-toggle topbar-icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+          <img class="theme-icon-dark" src="../assets/icons/dark-mode.svg" alt="Dark mode" style="width:20px;height:20px;" />
+          <img class="theme-icon-light" src="../assets/icons/light-mode.svg" alt="Light mode" style="width:20px;height:20px;display:none;" />
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGE BODY -->
+    <main class="admin-page" id="main-content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="page-subtitle">Overview of orders, payments, and deliveries.</p>
+        </div>
+        <div style="display:flex; gap: var(--space-3);">
+          <button class="btn btn-outline btn-sm" id="refresh-btn" aria-label="Refresh dashboard data" title="Refresh"><img src="../assets/icons/refresh.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"/><span class="refresh-text"> Refresh</span></button>
+          <button class="btn btn-primary btn-sm" onclick="window.location.href='reconciliation.html'">Run Reconciliation</button>
+        </div>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="stats-grid" role="region" aria-label="Summary statistics">
+        <div class="stat-widget">
+          <div class="stat-widget-header">
+            <div class="stat-widget-icon green" aria-hidden="true"><img src="../assets/icons/orders.svg" alt="" style="width:22px;height:22px;filter:brightness(0) invert(1);"></div>
+            <button class="stat-widget-arrow" aria-label="View all orders" onclick="window.location.href='orders.html'">→</button>
+          </div>
+          <div class="stat-widget-value" id="stat-total-orders">—</div>
+          <div class="stat-widget-label">Total Orders</div>
+          <div class="stat-widget-change" id="stat-orders-change">↑ Loading…</div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-widget-header">
+            <div class="stat-widget-icon blue" aria-hidden="true"><img src="../assets/icons/refunds.svg" alt="" style="width:22px;height:22px;filter:brightness(0) invert(1);"></div>
+            <button class="stat-widget-arrow" aria-label="View revenue details">→</button>
+          </div>
+          <div class="stat-widget-value" id="stat-revenue">—</div>
+          <div class="stat-widget-label">Total Revenue (GHS)</div>
+          <div class="stat-widget-change" id="stat-revenue-change">↑ Loading…</div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-widget-header">
+            <div class="stat-widget-icon green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <button class="stat-widget-arrow" aria-label="View delivered orders">→</button>
+          </div>
+          <div class="stat-widget-value" id="stat-delivered">—</div>
+          <div class="stat-widget-label">Delivered</div>
+          <div class="stat-widget-change" id="stat-delivered-pct">—% success rate</div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-widget-header">
+            <div class="stat-widget-icon yellow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <button class="stat-widget-arrow" aria-label="View failed orders" onclick="window.location.href='orders.html?status=failed'">→</button>
+          </div>
+          <div class="stat-widget-value" id="stat-failed">—</div>
+          <div class="stat-widget-label">Failed / Pending</div>
+          <div class="stat-widget-change down" id="stat-failed-change">Needs attention</div>
+        </div>
+      </div>
+
+      <!-- RECONCILIATION ALERT -->
+      <div class="alert alert-warning" id="recon-alert" style="margin-bottom: var(--space-5); display:none;" role="alert">
+        <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span id="recon-alert-text">Reconciliation found mismatches. <a href="reconciliation.html" style="color: inherit; font-weight:700; text-decoration:underline;">Review now →</a></span>
+      </div>
+
+      <!-- RECENT ORDERS TABLE -->
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-title">Recent Orders</div>
+          <div class="table-actions">
+            <div class="search-input-wrapper">
+              <span class="search-icon" aria-hidden="true"><img src="../assets/icons/search.svg" alt="" style="width:16px;height:16px;"/></span>
+              <input type="search" class="search-input" id="order-search" placeholder="Search orders…" aria-label="Search orders" />
+            </div>
+            <div class="search-input-wrapper">
+              <select class="filter-select" id="status-filter" aria-label="Filter by status">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="delivered">Delivered</option>
+                <option value="failed">Failed</option>
+                <option value="refunded">Refunded</option>
+              </select>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="window.location.href='orders.html'">View All</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table aria-label="Recent orders">
+            <thead>
+              <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Network</th>
+                <th scope="col">Bundle</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Status</th>
+                <th scope="col">Date</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div class="table-count" id="orders-count" aria-live="polite">Loading…</div>
+          <div class="pagination" id="orders-pagination" role="navigation" aria-label="Orders pagination"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal-overlay" id="order-detail-modal" role="dialog" aria-modal="true" aria-labelledby="order-detail-title" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="order-detail-title">Order Details</h2>
+      <button class="modal-close" id="close-order-modal" aria-label="Close"><img src="../assets/icons/close.svg" alt="Close" style="width:14px;height:14px;"/></button>
+    </div>
+
+    <div id="modal-order-content">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Owner-only Reveal Phone -->
+    <div id="reveal-phone-section" class="reveal-phone-section" style="display:none;">
+      <p>Note: Revealing a customer's full phone number is logged to the immutable audit trail.</p>
+      <div class="form-group" style="margin-bottom: var(--space-3);">
+        <label for="reveal-reason">Reason for Revealing <span style="color: var(--error);">*</span></label>
+        <select id="reveal-reason" class="form-control">
+          <option value="">Select a reason…</option>
+          <option value="support_request">Customer Support Request</option>
+          <option value="refund_processing">Refund Processing</option>
+          <option value="delivery_issue">Delivery Issue Resolution</option>
+          <option value="fraud_investigation">Fraud Investigation</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button class="btn btn-danger btn-full btn-sm" id="confirm-reveal-btn">
+        Reveal Full Phone Number
+      </button>
+      <div id="revealed-number" class="revealed-phone" style="display:none; margin-top: var(--space-3);"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap: var(--space-3); margin-top: var(--space-5);">
+      <button class="btn btn-primary btn-sm" id="modal-retry-btn" style="display:none;">↩ Retry Delivery</button>
+      <button class="btn btn-outline btn-sm" id="modal-refund-btn">Request Refund</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container" role="alert" aria-live="polite"></div>
+
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

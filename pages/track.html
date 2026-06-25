@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your Primebundle data order using your Order ID, phone number, and SMS OTP verification." />
+  <title>Track Order  Primebundle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo" aria-label="Primebundle Home">
+        <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="buy.html">Buy Data</a>
+        <a href="track.html" class="active" aria-current="page">Track Order</a>
+        <a href="faq.html">FAQs</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" data-theme-toggle>
+          <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></span>
+        </button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+      <a href="buy.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Buy Data</a>
+      <a href="track.html" class="active"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Track Order</a>
+      <a href="faq.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> FAQs</a>
+      <a href="support.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Support</a>
+    </nav>
+  </header>
+
+  <main class="page-main track-page" id="main-content">
+    <div class="container" style="display:flex; align-items:center; justify-content:center; padding: var(--space-8) 0;">
+
+      <!-- ===== STEP 1: Enter Order ID + Phone ===== -->
+      <div class="track-card" id="track-step-1">
+        <div class="track-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h2>Track Your Order</h2>
+        <p class="subtitle">Enter your Order ID and phone number to receive a verification code.</p>
+
+        <form id="track-form-1" novalidate>
+          <div class="form-group" style="margin-bottom: var(--space-4);">
+            <label for="order-id">Order ID</label>
+            <input
+              type="text"
+              id="order-id"
+              name="orderId"
+              class="form-control"
+              placeholder="PB-2025-XXXXXX"
+              autocomplete="off"
+              aria-describedby="order-id-error"
+              required
+            />
+            <span id="order-id-error" class="form-error" role="alert" aria-live="assertive" hidden></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: var(--space-6);">
+            <label for="track-phone">Phone Number</label>
+            <div class="phone-input-wrapper">
+              <span class="phone-prefix">+233</span>
+              <input
+                type="tel"
+                id="track-phone"
+                name="phone"
+                class="form-control"
+                placeholder="24 000 0000"
+                maxlength="9"
+                pattern="[0-9]{9}"
+                autocomplete="tel-national"
+                aria-describedby="track-phone-error"
+                required
+              />
+            </div>
+            <span id="track-phone-error" class="form-error" role="alert" aria-live="assertive" hidden></span>
+          </div>
+
+          <div id="track-step1-error" class="alert alert-error" style="margin-bottom: var(--space-4); display:none;" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="send-otp-btn">
+            <span class="btn-text">Send Verification Code</span>
+            <span class="spinner" style="display:none;" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="text-center td-muted" style="margin-top: var(--space-4); font-size: var(--text-xs);">
+          A 6-digit code will be sent to your phone via SMS.
+        </p>
+      </div>
+
+      <!-- ===== STEP 2: OTP Verification ===== -->
+      <div class="track-card" id="track-step-2" style="display:none;">
+        <div class="track-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h2>Verify Your Phone</h2>
+        <p class="subtitle">Enter the 6-digit code sent to</p>
+
+        <div class="masked-phone" id="display-masked-phone" aria-live="polite"></div>
+
+        <form id="track-form-2" novalidate>
+          <fieldset style="border:none; padding:0;">
+            <legend class="sr-only">Enter 6-digit OTP</legend>
+            <div class="otp-inputs" role="group" aria-label="One-time password digits">
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 1" autocomplete="one-time-code" />
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 2" />
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 3" />
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 4" />
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 5" />
+              <input type="tel" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 6" />
+            </div>
+          </fieldset>
+
+          <div id="track-step2-error" class="alert alert-error" style="margin-bottom: var(--space-4); display:none;" role="alert"></div>
+
+          <div class="otp-meta">
+            <span class="otp-timer" id="otp-timer" aria-live="polite">Code expires in <strong>5:00</strong></span>
+            <button type="button" class="otp-resend" id="resend-otp-btn" disabled>
+              Resend Code
+            </button>
+          </div>
+
+          <div style="margin-top: var(--space-5); display:flex; flex-direction:column; gap: var(--space-3);">
+            <button type="submit" class="btn btn-primary btn-full" id="verify-otp-btn">
+              <span class="btn-text">Verify &amp; Track Order</span>
+              <span class="spinner" style="display:none;" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-full" id="back-to-step1"> Change Details</button>
+          </div>
+        </form>
+
+        <p class="text-center td-muted" style="margin-top: var(--space-4); font-size: var(--text-xs);">
+          Code valid for 5 minutes. Max 3 resends.
+        </p>
+      </div>
+
+      <!-- ===== STEP 3: Order Status ===== -->
+      <div id="track-step-3" style="display:none; width:100%; max-width: 540px;">
+        <div class="card" style="border-radius: var(--radius-xl); overflow:hidden; padding:0;">
+
+          <!-- Status Header -->
+          <div class="status-header" id="status-header">
+            <div class="status-icon-lg success" id="status-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <h2 id="status-title">Order Delivered</h2>
+            <p id="status-subtitle">Your data bundle has been delivered successfully.</p>
+            <div style="margin-top: var(--space-3);">
+              <span class="badge badge-success" id="status-badge">Delivered</span>
+            </div>
+          </div>
+
+          <!-- Order Details -->
+          <div class="status-timeline" id="order-details">
+            <div class="detail-section">
+              <h4>Order Information</h4>
+              <div class="detail-row">
+                <span class="dl">Order ID</span>
+                <span class="dv" id="result-order-id"></span>
+              </div>
+              <div class="detail-row">
+                <span class="dl">Phone</span>
+                <span class="dv td-masked" id="result-phone"></span>
+              </div>
+              <div class="detail-row">
+                <span class="dl">Network</span>
+                <span class="dv" id="result-network"></span>
+              </div>
+              <div class="detail-row">
+                <span class="dl">Bundle</span>
+                <span class="dv" id="result-bundle"></span>
+              </div>
+              <div class="detail-row">
+                <span class="dl">Amount Paid</span>
+                <span class="dv" id="result-amount"></span>
+              </div>
+              <div class="detail-row">
+                <span class="dl">Date</span>
+                <span class="dv" id="result-date"></span>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div>
+              <h4 style="font-size: var(--text-sm); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-4);">Order Progress</h4>
+              <div id="order-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot done" aria-label="Completed"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="timeline-content">
+                    <h4>Order Placed</h4>
+                    <p id="tl-placed"></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot done" id="tl-dot-paid" aria-label="Payment confirmed"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="timeline-content">
+                    <h4>Payment Confirmed</h4>
+                    <p id="tl-paid">Verifying with Paystack</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot pending" id="tl-dot-delivery" aria-label="Delivery status"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                  <div class="timeline-content">
+                    <h4>Data Delivered</h4>
+                    <p id="tl-delivered"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div style="padding: 0 var(--space-6) var(--space-6); display:flex; flex-direction:column; gap: var(--space-3);">
+            <a href="buy.html" class="btn btn-primary btn-full">Buy More Data</a>
+            <button class="btn btn-ghost btn-full" onclick="document.getElementById('track-step-3').style.display='none'; document.getElementById('track-step-1').style.display='block';">Track Another Order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo-text">PRIMEBUNDLE</a>
+          <p>Fast, secure, and reliable data bundle purchases across Ghana.</p>
+          <div class="footer-trust">
+            <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Paystack Secured</span>
+            <span class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Privacy Protected</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="buy.html">Buy Data</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="refund-policy.html">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <a href="mailto:primebundleservices@gmail.com" style="color:var(--green-500);">primebundleservices@gmail.com</a></div>
+          <div class="footer-contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> MonFri, 8am6pm GMT</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Primebundle. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refund-policy.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<div id="toast-container" role="alert" aria-live="polite"></div>
+
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/track.js"></script>
+</body>
+</html>

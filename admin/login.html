@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Admin Portal — Primebundle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/base.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <link rel="icon" href="../assets/logo/favicon.ico"/>
+  <style>
+    *{font-family:'Plus Jakarta Sans',sans-serif}
+    body{
+      background:var(--bg);
+      background-image:
+        radial-gradient(ellipse 700px 500px at 15% 30%,rgba(16,185,129,.07) 0%,transparent 70%),
+        radial-gradient(ellipse 600px 400px at 85% 70%,rgba(14,165,233,.06) 0%,transparent 70%);
+    }
+    [data-theme=dark] body{
+      background-image:
+        radial-gradient(ellipse 700px 500px at 15% 30%,rgba(16,185,129,.04) 0%,transparent 70%),
+        radial-gradient(ellipse 600px 400px at 85% 70%,rgba(14,165,233,.03) 0%,transparent 70%);
+    }
+    .admin-login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--space-6)}
+    .login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:var(--space-8);box-shadow:0 8px 40px rgba(0,0,0,.08);animation:cardIn .4s ease both;}
+    @keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    [data-theme=dark] .login-card{box-shadow:0 8px 40px rgba(0,0,0,.3)}
+    .login-logo{text-align:center;margin-bottom:var(--space-6)}
+    .login-logo img{height:36px}
+    .login-logo .logo-text{font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
+    .login-logo .portal-tag{display:inline-block;margin-top:6px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);background:var(--bg-alt);border:1px solid var(--border);padding:2px 10px;border-radius:var(--radius-full);}
+    .auth-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:var(--space-6)}
+    .auth-tab{flex:1;padding:var(--space-3) var(--space-4);background:none;border:none;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+    .auth-tab.active{color:var(--green-600);border-bottom-color:var(--green-500)}
+    [data-theme=dark] .auth-tab.active{color:var(--green-400)}
+    .auth-tab:hover:not(.active){color:var(--text-primary)}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block;animation:panelIn .3s ease both}
+    @keyframes panelIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+    h1{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+    .login-subtitle{font-size:.82rem;color:var(--text-muted);margin:0 0 var(--space-5)}
+    .form-group{margin-bottom:var(--space-4)}
+    .form-group label{display:block;font-size:.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+    .form-control{width:100%;padding:var(--space-3) var(--space-4);background:var(--bg-alt);border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;color:var(--text-primary);font-family:'Plus Jakarta Sans',sans-serif;transition:border-color .2s,box-shadow .2s;outline:none;box-sizing:border-box;}
+    .form-control:focus{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(16,185,129,.12);background:var(--surface)}
+    .password-wrapper{position:relative}
+    .password-wrapper .form-control{padding-right:44px}
+    .password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text-muted);padding:4px;line-height:1;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:var(--space-3) var(--space-5);border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;}
+    .btn-primary{background:var(--gradient);color:#fff}
+    .btn-primary:hover{opacity:.92;transform:translateY(-1px)}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .btn-ghost{background:none;border:1.5px solid var(--border);color:var(--text-secondary)}
+    .btn-ghost:hover{background:var(--bg-alt)}
+    .btn-full{width:100%}
+    .btn-lg{padding:var(--space-4) var(--space-5);font-size:.95rem}
+    .btn-link{background:none;border:none;cursor:pointer;color:var(--green-600);font-weight:600;padding:0;font-family:inherit;font-size:inherit;text-decoration:underline}
+    [data-theme=dark] .btn-link{color:var(--green-400)}
+    .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;flex-shrink:0;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .alert{display:flex;align-items:flex-start;gap:8px;padding:var(--space-3) var(--space-4);border-radius:10px;font-size:.82rem;line-height:1.5;margin-bottom:var(--space-4);}
+    .alert-error{background:var(--error-bg);color:var(--error);border:1px solid rgba(239,68,68,.2)}
+    .alert-success{background:var(--success-bg);color:var(--success);border:1px solid rgba(16,185,129,.2)}
+    .alert-warning{background:var(--warning-bg);color:var(--warning);border:1px solid rgba(245,158,11,.2)}
+    .login-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);font-size:.8rem}
+    .checkbox-label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-muted)}
+    #otp-page{display:none}
+    .otp-card-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(14,165,233,.1));border:1.5px solid rgba(16,185,129,.25);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto var(--space-4);}
+    .otp-masked-email{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9rem;color:var(--green-600);}
+    [data-theme=dark] .otp-masked-email{color:var(--green-400)}
+    .otp-inputs{display:flex;gap:10px;justify-content:center;margin:var(--space-5) 0}
+    .otp-input{width:52px;height:60px;border-radius:12px;text-align:center;border:2px solid var(--border);background:var(--bg-alt);font-size:1.6rem;font-weight:800;color:var(--text-primary);font-family:'JetBrains Mono',monospace;transition:border-color .2s,box-shadow .2s,background .2s;outline:none;}
+    .otp-input:focus{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(16,185,129,.15);background:var(--surface)}
+    .otp-input.filled{border-color:var(--green-400)}
+    .otp-input.error{border-color:var(--error)!important;animation:shake .3s ease}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+    .resend-row{text-align:center;font-size:.8rem;color:var(--text-muted);margin-top:var(--space-3)}
+    #resend-btn{color:var(--green-600);font-weight:700;font-family:inherit;font-size:inherit}
+    [data-theme=dark] #resend-btn{color:var(--green-400)}
+    #resend-timer{font-family:'JetBrains Mono',monospace;font-size:.8rem}
+    .pending-card{text-align:center;padding:var(--space-2) 0}
+    .pending-icon{font-size:3rem;margin-bottom:var(--space-3)}
+    .footer-note{text-align:center;margin-top:var(--space-5);font-size:.72rem;color:var(--text-muted)}
+  </style>
+</head>
+<body>
+<button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" style="position:fixed;top:1rem;right:1rem;z-index:10"><span class="theme-icon">🌙</span></button>
+
+<!-- MAIN AUTH PAGE -->
+<div class="admin-login-page" id="main-auth-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text" style="display:none">PRIMEBUNDLE</span>
+      <div class="portal-tag">Admin Portal</div>
+    </div>
+
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register" onclick="switchTab('register')">Request Access</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="tab-panel active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+      <h1>Welcome Back</h1>
+      <p class="login-subtitle">Sign in to your admin account</p>
+      <div id="login-error" class="alert alert-error" style="display:none" role="alert" aria-live="assertive"></div>
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" name="admin-email" class="form-control" placeholder="admin@primebundle.com" autocomplete="off" required/>
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="admin-password" name="admin-password" class="form-control" placeholder="Enter your password" autocomplete="off" required/>
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <div class="login-meta">
+          <label class="checkbox-label"><input type="checkbox" id="remember-me"/> Remember me</label>
+          <button type="button" class="btn-link" id="forgot-link" style="font-size:.8rem">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn">
+          <span class="btn-text">Sign In</span>
+          <span class="spinner" style="display:none" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="footer-note">Don't have access? <button type="button" class="btn-link" onclick="switchTab('register')" style="font-size:inherit">Request access →</button></p>
+    </div>
+
+    <!-- REGISTER PANEL -->
+    <div class="tab-panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+      <h1>Request Access</h1>
+      <p class="login-subtitle">Submit your details — the owner will review and approve before you can log in.</p>
+      <div id="register-error" class="alert alert-error" style="display:none" role="alert" aria-live="assertive"></div>
+      <form id="admin-register-form" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" name="reg-name" class="form-control" placeholder="Jane Doe" autocomplete="off" required/>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" name="reg-email" class="form-control" placeholder="jane@example.com" autocomplete="off" required/>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" name="reg-password" class="form-control" placeholder="Choose a strong password" autocomplete="new-password" required/>
+            <button type="button" class="password-toggle" id="toggle-reg-password" aria-label="Show password">👁</button>
+          </div>
+          <span style="font-size:.72rem;color:var(--text-muted);display:block;margin-top:4px">Min 8 chars, one uppercase, one number.</span>
+        </div>
+        <div class="form-group">
+          <label for="reg-password2">Confirm Password</label>
+          <input type="password" id="reg-password2" name="reg-password2" class="form-control" placeholder="Repeat your password" autocomplete="new-password" required/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-btn">
+          <span class="btn-text">Submit Request</span>
+          <span class="spinner" style="display:none" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="footer-note">Already have an account? <button type="button" class="btn-link" onclick="switchTab('login')" style="font-size:inherit">Sign in →</button></p>
+    </div>
+
+    <p class="footer-note" style="margin-top:var(--space-4)">Unauthorized access is prohibited and monitored.</p>
+  </div>
+</div>
+
+<!-- OTP VERIFICATION PAGE -->
+<div class="admin-login-page" id="otp-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text" style="display:none">PRIMEBUNDLE</span>
+      <div class="portal-tag">Admin Portal</div>
+    </div>
+    <div class="otp-card-icon" aria-hidden="true">✉️</div>
+    <h1 style="text-align:center;margin-bottom:6px" id="otp-heading">Check your email</h1>
+    <p class="login-subtitle" style="text-align:center" id="otp-subtitle">
+      We sent a 6-digit code to<br/>
+      <span class="otp-masked-email" id="otp-masked-email">your email</span>
+    </p>
+    <div id="otp-error" class="alert alert-error" style="display:none" role="alert" aria-live="assertive"></div>
+    <div id="otp-success" class="alert alert-success" style="display:none" role="status" aria-live="polite"></div>
+    <div class="otp-inputs" id="otp-inputs" role="group" aria-label="Enter your 6-digit code">
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1" data-idx="0"/>
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2" data-idx="1"/>
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3" data-idx="2"/>
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4" data-idx="3"/>
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5" data-idx="4"/>
+      <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6" data-idx="5"/>
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" id="verify-btn" disabled>
+      <span class="btn-text">Verify & Sign In</span>
+      <span class="spinner" style="display:none" aria-hidden="true"></span>
+    </button>
+    <div class="resend-row" style="margin-top:var(--space-4)">
+      Didn't receive it?
+      <button type="button" class="btn-link" id="resend-btn" disabled>Resend code</button>
+      <span id="resend-timer"></span>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-5)">
+      <button type="button" class="btn btn-ghost btn-full" onclick="backToLogin()">← Back to Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- PENDING APPROVAL PAGE -->
+<div class="admin-login-page" id="pending-approval-page" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text" style="display:none">PRIMEBUNDLE</span>
+    </div>
+    <div class="pending-card">
+      <div class="pending-icon" aria-hidden="true">⏳</div>
+      <h2>Approval Pending</h2>
+      <p style="margin:var(--space-4) 0">Your admin account is awaiting approval from the Owner. You can log in once your account is activated.</p>
+      <div class="alert alert-warning"><span aria-hidden="true">ℹ️</span> <span>Contact the administrator if this is taking too long.</span></div>
+      <button class="btn btn-ghost btn-full" style="margin-top:var(--space-5)" onclick="backToLogin()">← Back to Login</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- FORGOT PASSWORD — Step 1: Enter email -->
+<div class="admin-login-page" id="forgot-page" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text" style="display:none">PRIMEBUNDLE</span>
+      <div class="portal-tag">Admin Portal</div>
+    </div>
+    <div class="otp-card-icon" aria-hidden="true">🔑</div>
+    <h1 style="text-align:center;margin-bottom:6px">Forgot password?</h1>
+    <p class="login-subtitle" style="text-align:center">Enter your admin email and we'll send you a 6-digit code.</p>
+    <div id="forgot-error" class="alert alert-error" style="display:none" role="alert"></div>
+    <div class="form-group">
+      <label for="forgot-email">Email Address</label>
+      <input type="email" id="forgot-email" class="form-control" placeholder="admin@primebundle.com" autocomplete="email"/>
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" id="forgot-submit-btn">
+      <span class="btn-text">Send Code</span>
+      <span class="spinner" style="display:none" aria-hidden="true"></span>
+    </button>
+    <div style="text-align:center;margin-top:var(--space-5)">
+      <button type="button" class="btn btn-ghost btn-full" onclick="showPage('main')">← Back to Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD — Step 2: Enter OTP + new password -->
+<div class="admin-login-page" id="reset-page" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text" style="display:none">PRIMEBUNDLE</span>
+      <div class="portal-tag">Admin Portal</div>
+    </div>
+    <div class="otp-card-icon" aria-hidden="true">✉️</div>
+    <h1 style="text-align:center;margin-bottom:6px">Check your email</h1>
+    <p class="login-subtitle" style="text-align:center">
+      We sent a 6-digit code to<br/>
+      <span class="otp-masked-email" id="reset-masked-email">your email</span>
+    </p>
+    <div id="reset-error" class="alert alert-error" style="display:none" role="alert"></div>
+    <div id="reset-success" class="alert alert-success" style="display:none" role="status"></div>
+
+    <!-- OTP inputs -->
+    <div class="otp-inputs" id="reset-otp-inputs" role="group" aria-label="Enter your 6-digit code">
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1" data-idx="0"/>
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2" data-idx="1"/>
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3" data-idx="2"/>
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4" data-idx="3"/>
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5" data-idx="4"/>
+      <input class="otp-input reset-otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6" data-idx="5"/>
+    </div>
+
+    <!-- New password fields -->
+    <div class="form-group" style="margin-top:var(--space-2)">
+      <label for="reset-password">New Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="reset-password" class="form-control" placeholder="At least 8 characters" autocomplete="new-password"/>
+        <button type="button" class="password-toggle" id="toggle-reset-password" aria-label="Show password">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="reset-password2">Confirm Password</label>
+      <input type="password" id="reset-password2" class="form-control" placeholder="Repeat your new password" autocomplete="new-password"/>
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg" id="reset-submit-btn" disabled>
+      <span class="btn-text">Reset Password</span>
+      <span class="spinner" style="display:none" aria-hidden="true"></span>
+    </button>
+
+    <div class="resend-row" style="margin-top:var(--space-4)">
+      Didn't receive it?
+      <button type="button" class="btn-link" id="reset-resend-btn" disabled>Resend code</button>
+      <span id="reset-resend-timer"></span>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-4)">
+      <button type="button" class="btn btn-ghost btn-full" onclick="showPage('forgot')">← Try a different email</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/theme.js"></script>
+<script>
+/* ================================================================
+   All logic runs after the DOM is fully loaded
+   ================================================================ */
+document.addEventListener('DOMContentLoaded', function () {
+
+  var _tempToken = null;
+  var _otpPurpose = 'login';
+  var _resendInterval = null;
+
+  /* ── tab switch ── */
+  window.switchTab = function (name) {
+    var mainPage = document.getElementById('main-auth-page');
+    if (mainPage) mainPage.style.display = 'flex';
+    var otpPage = document.getElementById('otp-page');
+    if (otpPage) otpPage.style.display = 'none';
+    var pendingPage = document.getElementById('pending-approval-page');
+    if (pendingPage) pendingPage.style.display = 'none';
+
+    document.querySelectorAll('.auth-tab').forEach(function (t) {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+      p.classList.remove('active');
+    });
+    document.getElementById('tab-' + name).classList.add('active');
+    document.getElementById('tab-' + name).setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + name).classList.add('active');
+    ['login-error', 'register-error'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) e.style.display = 'none';
+    });
+  };
+
+  window.backToLogin = function () {
+    _tempToken = null;
+    clearResendTimer();
+    document.getElementById('otp-page').style.display = 'none';
+    document.getElementById('pending-approval-page').style.display = 'none';
+    document.getElementById('main-auth-page').style.display = 'flex';
+    clearOTPInputs();
+  };
+
+  /* ── password toggle ── */
+  function setupToggle(toggleId, inputId) {
+    var btn = document.getElementById(toggleId);
+    var inp = document.getElementById(inputId);
+    if (!btn || !inp) return;
+    btn.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      var isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.textContent = isText ? '👁' : '🙈';
+      btn.setAttribute('aria-label', isText ? 'Show password' : 'Hide password');
+    });
+  }
+  setupToggle('toggle-password', 'admin-password');
+  setupToggle('toggle-reg-password', 'reg-password');
+
+  /* ── login form ── */
+  document.getElementById('admin-login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('login-btn');
+    var btnText = btn.querySelector('.btn-text');
+    var spinner = btn.querySelector('.spinner');
+    var errorDiv = document.getElementById('login-error');
+    var email = document.getElementById('admin-email').value.trim();
+    var password = document.getElementById('admin-password').value;
+
+    if (!email || !password) { showError(errorDiv, 'Please enter your email and password.'); return; }
+
+    btn.disabled = true; btnText.textContent = 'Signing in…'; spinner.style.display = 'inline-block'; errorDiv.style.display = 'none';
+
+    try {
+      var res = await fetch('/api/admin/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email, password: password })
+      });
+      var data = await res.json();
+
+      if (data.status === 'PENDING_APPROVAL') {
+        document.getElementById('main-auth-page').style.display = 'none';
+        document.getElementById('pending-approval-page').style.display = 'flex';
+      } else if (data.status === 'ACCOUNT_DELETED') {
+        errorDiv.textContent = (data.message || 'Your account has been removed.');
+        errorDiv.style.display = 'flex';
+      } else if (data.status === 'EMAIL_UNVERIFIED') {
+        errorDiv.textContent = (data.message || 'Your email is not verified.');
+        errorDiv.style.display = 'flex';
+      } else if (res.ok && data.success) {
+        window.location.href = '/admin/dashboard.html';
+      } else {
+        showError(errorDiv, data.message || 'Invalid credentials. Please try again.');
+      }
+    } catch (err) {
+      showError(errorDiv, 'Connection error. Please check your connection and try again.');
+    } finally {
+      btn.disabled = false; btnText.textContent = 'Sign In'; spinner.style.display = 'none';
+    }
+  });
+
+  /* ── register form ── */
+  document.getElementById('admin-register-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('register-btn');
+    var btnText = btn.querySelector('.btn-text');
+    var spinner = btn.querySelector('.spinner');
+    var errorDiv = document.getElementById('register-error');
+    var name = document.getElementById('reg-name').value.trim();
+    var email = document.getElementById('reg-email').value.trim();
+    var password = document.getElementById('reg-password').value;
+    var password2 = document.getElementById('reg-password2').value;
+
+    errorDiv.style.display = 'none';
+    if (!name || !email || !password || !password2) { showError(errorDiv, 'All fields are required.'); return; }
+    if (password !== password2) { showError(errorDiv, 'Passwords do not match.'); return; }
+    if (password.length < 8) { showError(errorDiv, 'Password must be at least 8 characters.'); return; }
+    if (!/[A-Z]/.test(password) || !/[0-9]/.test(password)) { showError(errorDiv, 'Password must include at least one uppercase letter and one number.'); return; }
+
+    btn.disabled = true; btnText.textContent = 'Submitting…'; spinner.style.display = 'inline-block';
+
+    try {
+      var res = await fetch('/api/admin/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ name: name, email: email, password: password })
+      });
+      var data = await res.json();
+      if (res.ok && data.success && data.status === 'OTP_REQUIRED') {
+        _tempToken = data.tempToken;
+        _otpPurpose = 'register';
+        document.getElementById('admin-register-form').reset();
+        document.getElementById('main-auth-page').style.display = 'none';
+        showOTPPage(data.maskedEmail, 'register');
+      } else if (res.ok && data.success) {
+        document.getElementById('admin-register-form').reset();
+        document.getElementById('main-auth-page').style.display = 'none';
+        document.getElementById('pending-approval-page').style.display = 'flex';
+      } else {
+        showError(errorDiv, data.message || 'Registration failed. Please try again.');
+      }
+    } catch (err) {
+      showError(errorDiv, 'Connection error. Please try again.');
+    } finally {
+      btn.disabled = false; btnText.textContent = 'Submit Request'; spinner.style.display = 'none';
+    }
+  });
+
+  /* ── OTP page ── */
+  window.showOTPPage = function (maskedEmail, purpose) {
+    _otpPurpose = purpose || 'login';
+    document.getElementById('main-auth-page').style.display = 'none';
+    document.getElementById('otp-page').style.display = 'flex';
+
+    var heading = document.getElementById('otp-heading');
+    var emailSpan = document.getElementById('otp-masked-email');
+    if (_otpPurpose === 'register') {
+      if (heading) heading.textContent = 'Verify your email';
+    } else {
+      if (heading) heading.textContent = 'Check your email';
+    }
+    if (emailSpan) emailSpan.textContent = maskedEmail || 'your email';
+
+    clearOTPInputs();
+    document.getElementById('otp-error').style.display = 'none';
+    document.getElementById('otp-success').style.display = 'none';
+    startResendTimer(30);
+    setTimeout(function () { document.querySelector('.otp-input').focus(); }, 100);
+  };
+
+  function clearOTPInputs() {
+    document.querySelectorAll('.otp-input').forEach(function (inp) {
+      inp.value = ''; inp.classList.remove('filled', 'error');
+    });
+    document.getElementById('verify-btn').disabled = true;
+  }
+
+  /* OTP input behaviour */
+  document.querySelectorAll('.otp-input').forEach(function (inp, idx, all) {
+    inp.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(-1);
+      this.classList.toggle('filled', this.value !== '');
+      this.classList.remove('error');
+      if (this.value && idx < all.length - 1) all[idx + 1].focus();
+      checkAllFilled(all);
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !this.value && idx > 0) { all[idx - 1].focus(); all[idx - 1].value = ''; all[idx - 1].classList.remove('filled'); }
+      if (e.key === 'ArrowLeft' && idx > 0) all[idx - 1].focus();
+      if (e.key === 'ArrowRight' && idx < all.length - 1) all[idx + 1].focus();
+      if (e.key === 'Enter') { var code = getOTPValue(); if (code.length === 6) submitOTP(code); }
+    });
+    inp.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+      pasted.split('').forEach(function (ch, i) { if (all[i]) { all[i].value = ch; all[i].classList.add('filled'); } });
+      if (pasted.length > 0) all[Math.min(pasted.length, all.length - 1)].focus();
+      checkAllFilled(all);
+    });
+  });
+
+  function getOTPValue() {
+    return Array.from(document.querySelectorAll('.otp-input')).map(function (i) { return i.value; }).join('');
+  }
+
+  function checkAllFilled(all) {
+    var full = Array.from(all).every(function (i) { return i.value !== ''; });
+    document.getElementById('verify-btn').disabled = !full;
+    if (full) document.getElementById('verify-btn').focus();
+  }
+
+  document.getElementById('verify-btn').addEventListener('click', function () {
+    var code = getOTPValue();
+    if (code.length === 6) submitOTP(code);
+  });
+
+  async function submitOTP(code) {
+    var btn = document.getElementById('verify-btn');
+    var btnText = btn.querySelector('.btn-text');
+    var spinner = btn.querySelector('.spinner');
+    var errorDiv = document.getElementById('otp-error');
+
+    btn.disabled = true; btnText.textContent = 'Verifying…'; spinner.style.display = 'inline-block'; errorDiv.style.display = 'none';
+
+    try {
+      var res = await fetch('/api/admin/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ tempToken: _tempToken, otp: code })
+      });
+      var data = await res.json();
+      if (res.ok && data.success && data.status === 'PENDING_APPROVAL') {
+        btnText.textContent = '✓ Verified!';
+        clearResendTimer();
+        setTimeout(function () {
+          document.getElementById('otp-page').style.display = 'none';
+          document.getElementById('pending-approval-page').style.display = 'flex';
+        }, 600);
+      } else if (res.ok && data.success) {
+        btnText.textContent = '✓ Success!';
+        clearResendTimer();
+        setTimeout(function () { window.location.href = '/admin/dashboard.html'; }, 500);
+      } else {
+        showError(errorDiv, data.message || 'Incorrect code. Please try again.');
+        document.querySelectorAll('.otp-input').forEach(function (i) { i.classList.add('error'); });
+        setTimeout(function () { document.querySelectorAll('.otp-input').forEach(function (i) { i.classList.remove('error'); }); }, 600);
+        btn.disabled = false; btnText.textContent = 'Verify & Sign In'; spinner.style.display = 'none';
+      }
+    } catch (err) {
+      showError(errorDiv, 'Connection error. Please try again.');
+      btn.disabled = false; btnText.textContent = 'Verify & Sign In'; spinner.style.display = 'none';
+    }
+  }
+
+  /* resend */
+  function startResendTimer(seconds) {
+    var btn = document.getElementById('resend-btn');
+    var timer = document.getElementById('resend-timer');
+    btn.disabled = true;
+    var remaining = seconds;
+    timer.textContent = ' (' + remaining + 's)';
+    clearResendTimer();
+    _resendInterval = setInterval(function () {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(_resendInterval); _resendInterval = null;
+        btn.disabled = false; timer.textContent = '';
+      } else {
+        timer.textContent = ' (' + remaining + 's)';
+      }
+    }, 1000);
+  }
+
+  function clearResendTimer() {
+    if (_resendInterval) { clearInterval(_resendInterval); _resendInterval = null; }
+  }
+
+  document.getElementById('resend-btn').addEventListener('click', async function () {
+    if (!_tempToken) return;
+    var errorDiv = document.getElementById('otp-error');
+    var successDiv = document.getElementById('otp-success');
+    this.disabled = true; errorDiv.style.display = 'none'; successDiv.style.display = 'none';
+    try {
+      var res = await fetch('/api/admin/auth/resend-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ tempToken: _tempToken })
+      });
+      var data = await res.json();
+      if (res.ok && data.success) {
+        successDiv.textContent = '✓ New code sent! Check your inbox.'; successDiv.style.display = 'flex';
+        clearOTPInputs(); startResendTimer(60);
+        setTimeout(function () { successDiv.style.display = 'none'; }, 4000);
+      } else {
+        showError(errorDiv, data.message || 'Could not resend. Please try signing in again.');
+      }
+    } catch (err) {
+      showError(errorDiv, 'Connection error. Please try again.');
+    }
+  });
+
+  function showError(el, msg) { el.textContent = msg; el.style.display = 'flex'; }
+
+  /* ── Page navigation helper ── */
+  var _resetTempToken = null;
+  var _resetResendInterval = null;
+
+  window.showPage = function(page) {
+    ['main-auth-page','otp-page','pending-approval-page','forgot-page','reset-page'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    var target = {
+      main:    'main-auth-page',
+      otp:     'otp-page',
+      pending: 'pending-approval-page',
+      forgot:  'forgot-page',
+      reset:   'reset-page'
+    }[page];
+    if (target) document.getElementById(target).style.display = 'flex';
+  };
+
+  /* ── Forgot password link ── */
+  var forgotLink = document.getElementById('forgot-link');
+  if (forgotLink) forgotLink.addEventListener('click', function() { showPage('forgot'); });
+
+  /* ── Forgot — Step 1: send OTP ── */
+  var forgotSubmitBtn = document.getElementById('forgot-submit-btn');
+  if (forgotSubmitBtn) {
+    forgotSubmitBtn.addEventListener('click', async function() {
+      var email    = (document.getElementById('forgot-email').value || '').trim();
+      var errorDiv = document.getElementById('forgot-error');
+      var btn      = forgotSubmitBtn;
+      var btnText  = btn.querySelector('.btn-text');
+      var spinner  = btn.querySelector('.spinner');
+
+      errorDiv.style.display = 'none';
+      if (!email) { showError(errorDiv, 'Please enter your email address.'); return; }
+
+      btn.disabled = true; btnText.textContent = 'Sending…'; spinner.style.display = 'inline-block';
+      try {
+        var res  = await fetch('/api/admin/auth/forgot-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          credentials: 'include', body: JSON.stringify({ email: email })
+        });
+        var data = await res.json();
+        if (data.success && data.tempToken) {
+          // OTP sent successfully
+          _resetTempToken = data.tempToken;
+          document.getElementById('reset-masked-email').textContent = data.maskedEmail || email;
+          clearResetOTPInputs();
+          startResetResendTimer(30);
+          showPage('reset');
+          setTimeout(function() { document.querySelector('.reset-otp-input').focus(); }, 150);
+        } else if (!res.ok || !data.success) {
+          // Email failed to send or server error — show the actual message
+          showError(errorDiv, data.message || 'Could not send reset code. Please try again.');
+        } else {
+          // Email not found in DB — show reset page with generic message (prevents enumeration)
+          document.getElementById('reset-masked-email').textContent = email;
+          clearResetOTPInputs();
+          showPage('reset');
+        }
+      } catch (err) {
+        showError(errorDiv, 'Connection error. Please try again.');
+      } finally {
+        btn.disabled = false; btnText.textContent = 'Send Code'; spinner.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── Reset OTP inputs ── */
+  function clearResetOTPInputs() {
+    document.querySelectorAll('.reset-otp-input').forEach(function(inp) {
+      inp.value = ''; inp.classList.remove('filled', 'error');
+    });
+    document.getElementById('reset-submit-btn').disabled = true;
+  }
+
+  function getResetOTPValue() {
+    return Array.from(document.querySelectorAll('.reset-otp-input')).map(function(i) { return i.value; }).join('');
+  }
+
+  document.querySelectorAll('.reset-otp-input').forEach(function(inp, idx, all) {
+    inp.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(-1);
+      this.classList.toggle('filled', this.value !== '');
+      this.classList.remove('error');
+      if (this.value && idx < all.length - 1) all[idx + 1].focus();
+      var full = Array.from(all).every(function(i) { return i.value !== ''; });
+      document.getElementById('reset-submit-btn').disabled = !full;
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !this.value && idx > 0) { all[idx-1].focus(); all[idx-1].value = ''; all[idx-1].classList.remove('filled'); }
+      if (e.key === 'ArrowLeft'  && idx > 0)              all[idx-1].focus();
+      if (e.key === 'ArrowRight' && idx < all.length - 1) all[idx+1].focus();
+    });
+    inp.addEventListener('paste', function(e) {
+      e.preventDefault();
+      var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+      pasted.split('').forEach(function(ch, i) { if (all[i]) { all[i].value = ch; all[i].classList.add('filled'); } });
+      if (pasted.length > 0) all[Math.min(pasted.length, all.length-1)].focus();
+      var full = Array.from(all).every(function(i) { return i.value !== ''; });
+      document.getElementById('reset-submit-btn').disabled = !full;
+    });
+  });
+
+  /* ── Reset — Step 2: verify OTP + set new password ── */
+  var resetSubmitBtn = document.getElementById('reset-submit-btn');
+  if (resetSubmitBtn) {
+    resetSubmitBtn.addEventListener('click', async function() {
+      var otp      = getResetOTPValue();
+      var newPwd   = document.getElementById('reset-password').value;
+      var newPwd2  = document.getElementById('reset-password2').value;
+      var errorDiv = document.getElementById('reset-error');
+      var successDiv = document.getElementById('reset-success');
+      var btn      = resetSubmitBtn;
+      var btnText  = btn.querySelector('.btn-text');
+      var spinner  = btn.querySelector('.spinner');
+
+      errorDiv.style.display = 'none'; successDiv.style.display = 'none';
+
+      if (otp.length !== 6)   { showError(errorDiv, 'Please enter the 6-digit code.'); return; }
+      if (!newPwd || !newPwd2){ showError(errorDiv, 'Please fill in both password fields.'); return; }
+      if (newPwd.length < 8)  { showError(errorDiv, 'Password must be at least 8 characters.'); return; }
+      if (newPwd !== newPwd2) { showError(errorDiv, 'Passwords do not match.'); return; }
+      if (!_resetTempToken)   { showError(errorDiv, 'Session expired. Please start again.'); return; }
+
+      btn.disabled = true; btnText.textContent = 'Resetting…'; spinner.style.display = 'inline-block';
+      try {
+        var res = await fetch('/api/admin/auth/verify-reset-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ tempToken: _resetTempToken, otp: otp, newPassword: newPwd })
+        });
+        var data = await res.json();
+        if (res.ok && data.success) {
+          successDiv.textContent = data.message || 'Password reset! Redirecting to login…';
+          successDiv.style.display = 'flex';
+          _resetTempToken = null;
+          clearResetResendTimer();
+          setTimeout(function() { showPage('main'); }, 2000);
+        } else {
+          showError(errorDiv, data.message || 'Incorrect code or expired session.');
+          document.querySelectorAll('.reset-otp-input').forEach(function(i) { i.classList.add('error'); });
+          setTimeout(function() { document.querySelectorAll('.reset-otp-input').forEach(function(i) { i.classList.remove('error'); }); }, 600);
+          btn.disabled = false; btnText.textContent = 'Reset Password'; spinner.style.display = 'none';
+        }
+      } catch (err) {
+        showError(errorDiv, 'Connection error. Please try again.');
+        btn.disabled = false; btnText.textContent = 'Reset Password'; spinner.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── Resend code on reset page ── */
+  function startResetResendTimer(seconds) {
+    var btn = document.getElementById('reset-resend-btn');
+    var timer = document.getElementById('reset-resend-timer');
+    if (!btn || !timer) return;
+    btn.disabled = true;
+    var remaining = seconds;
+    timer.textContent = ' (' + remaining + 's)';
+    clearResetResendTimer();
+    _resetResendInterval = setInterval(function() {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(_resetResendInterval); _resetResendInterval = null;
+        btn.disabled = false; timer.textContent = '';
+      } else {
+        timer.textContent = ' (' + remaining + 's)';
+      }
+    }, 1000);
+  }
+
+  function clearResetResendTimer() {
+    if (_resetResendInterval) { clearInterval(_resetResendInterval); _resetResendInterval = null; }
+  }
+
+  var resetResendBtn = document.getElementById('reset-resend-btn');
+  if (resetResendBtn) {
+    resetResendBtn.addEventListener('click', async function() {
+      var email    = (document.getElementById('forgot-email').value || '').trim();
+      var errorDiv = document.getElementById('reset-error');
+      var successDiv = document.getElementById('reset-success');
+      this.disabled = true; errorDiv.style.display = 'none'; successDiv.style.display = 'none';
+      try {
+        var res  = await fetch('/api/admin/auth/forgot-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          credentials: 'include', body: JSON.stringify({ email: email })
+        });
+        var data = await res.json();
+        if (data.success && data.tempToken) {
+          _resetTempToken = data.tempToken;
+          successDiv.textContent = 'New code sent! Check your inbox.';
+          successDiv.style.display = 'flex';
+          clearResetOTPInputs();
+          startResetResendTimer(60);
+          setTimeout(function() { successDiv.style.display = 'none'; }, 4000);
+        } else {
+          showError(errorDiv, 'Could not resend. Please try again.');
+          this.disabled = false;
+        }
+      } catch (err) {
+        showError(errorDiv, 'Connection error. Please try again.');
+        this.disabled = false;
+      }
+    });
+  }
+
+  /* ── Password toggle for reset form ── */
+  setupToggle('toggle-reset-password', 'reset-password');
+
+}); // end DOMContentLoaded
+</script>
+</body>
+</html>

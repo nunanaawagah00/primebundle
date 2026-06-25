@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Primebundle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/customer.css" />
+</head>
+<body>
+<div class="page-wrapper">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">PRIMEBUNDLE</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" data-theme-toggle><span class="theme-icon">🌙</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main flex-center" style="min-height: calc(100vh - 64px - 80px);">
+    <div class="text-center" style="padding: var(--space-12);">
+      <div style="font-size: 5rem; margin-bottom: var(--space-4);">📦</div>
+      <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">404</h1>
+      <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-4);">Page Not Found</h2>
+      <p style="max-width: 360px; margin: 0 auto var(--space-8);">The page you're looking for doesn't exist or has been moved.</p>
+      <div style="display:flex; gap: var(--space-3); justify-content:center; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary">Go Home</a>
+        <a href="pages/buy.html" class="btn btn-outline">Buy Data</a>
+        <a href="pages/track.html" class="btn btn-ghost">Track Order</a>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/theme.js"></script>
+</body>
+</html>

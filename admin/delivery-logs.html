@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex, nofollow" />
+  <title>Delivery Logs — Primebundle Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" /><link rel="stylesheet" href="../css/base.css" /><link rel="stylesheet" href="../css/admin.css" />
+  <link rel="icon" href="../assets/logo/favicon.ico" />
+  <style>
+    .latency-bar { display:inline-block; height:6px; border-radius:3px; background:var(--green-500); vertical-align:middle; margin-right:6px; }
+    .latency-bar.slow { background:var(--warning); }
+    .latency-bar.fail { background:var(--error); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-logo"><a href="dashboard.html"><img src="../assets/logo/primebundle-logo.svg" alt="PRIMEBUNDLE" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/><span class="logo-text" style="display:none;">PRIMEBUNDLE</span></a></div>
+        <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/dashboard.svg" alt=""></span>Dashboard</a>
+      <a href="orders.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/orders.svg" alt=""></span>Orders<span class="nav-badge" id="pending-orders-count" style="display:none">0</span></a>
+      <a href="refunds.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/refunds.svg" alt=""></span>Refunds</a>
+      <a href="reconciliation.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/reconciliation.svg" alt=""></span>Reconciliation</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Reports</div>
+      <a href="audit-logs.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/audit-logs.svg" alt=""></span>Audit Logs</a>
+      <a href="delivery-logs.html" class="sidebar-link active" aria-current="page"><span class="nav-icon"><img src="../assets/icons/delivery-logs.svg" alt=""></span>Delivery Logs</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);">Communication</div>
+      <a href="chat.html" class="sidebar-link"><span class="nav-icon"><img src="../assets/icons/chat.svg" alt=""></span>Chat Centre</a>
+      <div class="nav-section-label" style="margin-top:var(--space-2);" id="owner-nav-label">Owner</div>
+      <a href="admin-users.html" class="sidebar-link" id="nav-admin-users"><span class="nav-icon"><img src="../assets/icons/users.svg" alt=""></span>Admin Users</a>
+      <a href="settings.html" class="sidebar-link" id="nav-settings"><span class="nav-icon"><img src="../assets/icons/settings.svg" alt=""></span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user" role="button" tabindex="0"><div class="user-avatar" id="user-avatar">A</div><div class="user-info"><div class="user-name" id="user-name">Admin</div><div class="user-role" id="user-role">Ultimate Admin</div></div><span style="color:var(--text-muted);font-size:var(--text-xs);">▾</span></div>
+      <div class="action-menu" id="user-dropdown"><button class="action-menu-item" onclick="window.location.href='settings.html'"><span class="item-icon"><img src="../assets/icons/settings.svg" alt="" style="width:16px;height:16px;"></span>Settings</button><button class="action-menu-item danger" id="logout-btn"><span class="item-icon"><img src="../assets/icons/sign-out.svg" alt="" style="width:16px;height:16px;"></span>Sign Out</button></div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle"><img src="../assets/icons/menu.svg" alt="Menu" style="width:20px;height:20px;"/></button>
+        <div><div class="topbar-title-wrap"><div class="topbar-title">Delivery Logs</div><div class="topbar-breadcrumb">Bundle delivery attempts and API responses</div></div></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" id="notif-btn" aria-label="Notifications" style="position:relative;">
+          <img src="../assets/icons/bell.svg" alt="" style="width:18px;height:18px;" onerror="this.outerHTML='🔔'"><span class="topbar-notif-dot" id="notif-dot" style="display:none;"></span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="refresh-btn" title="Refresh"><img src="../assets/icons/refresh.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"/><span class="refresh-text"> Refresh</span></button>
+        <button class="theme-toggle topbar-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><img class="theme-icon-dark" src="../assets/icons/dark-mode.svg" alt="Dark" style="width:20px;height:20px;" /><img class="theme-icon-light" src="../assets/icons/light-mode.svg" alt="Light" style="width:20px;height:20px;display:none;" /></button>
+      </div>
+    </header>
+
+    <main class="admin-page">
+      <div class="page-header">
+        <div><h1>Delivery Logs</h1><p class="page-subtitle">Every bundle delivery attempt with response codes and latency.</p></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom:var(--space-5);">
+        <div class="stat-widget"><div class="stat-widget-header"><div class="stat-widget-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div></div><div class="stat-widget-value" id="dl-success">—</div><div class="stat-widget-label">Successful</div></div>
+        <div class="stat-widget"><div class="stat-widget-header"><div class="stat-widget-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div><div class="stat-widget-value" id="dl-failed">—</div><div class="stat-widget-label">Failed</div></div>
+        <div class="stat-widget"><div class="stat-widget-header"><div class="stat-widget-icon yellow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div><div class="stat-widget-value" id="dl-pending">—</div><div class="stat-widget-label">Pending</div></div>
+        <div class="stat-widget"><div class="stat-widget-header"><div class="stat-widget-icon blue">⚡</div></div><div class="stat-widget-value" id="dl-avg-latency">—</div><div class="stat-widget-label">Avg Latency (ms)</div></div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-title">Delivery Attempts</div>
+          <div class="table-actions">
+            <div class="search-input-wrapper"><span class="search-icon"><img src="../assets/icons/search.svg" alt="" style="width:16px;height:16px;"/></span><input type="search" class="search-input" id="delivery-search" placeholder="Search order ID…" /></div>
+            <select class="filter-select" id="delivery-status-filter">
+              <option value="">All Status</option>
+              <option value="success">Success</option>
+              <option value="failed">Failed</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Order ID</th><th>Attempt #</th><th>Status</th><th>Response Code</th><th>Latency</th><th>Provider Ref</th><th>Initiated By</th><th>Date</th></tr></thead>
+            <tbody id="delivery-tbody"><tr><td colspan="8" style="text-align:center;padding:var(--space-8);color:var(--text-muted);">Loading delivery logs…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <div class="table-count" id="delivery-count">—</div>
+          <div class="pagination" id="delivery-pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-container" role="alert" aria-live="polite"></div>
+<script src="../js/theme.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var page = 1;
+  var search = '';
+  var statusFilter = '';
+
+  function statusBadge(s) {
+    return s === 'success' ? '<span class="badge badge-success">Success</span>'
+      : s === 'failed' ? '<span class="badge badge-error">Failed</span>'
+      : '<span class="badge badge-warning">Pending</span>';
+  }
+
+  function latencyDisplay(ms) {
+    if (!ms && ms !== 0) return '<span class="td-muted">—</span>';
+    var cls = ms > 3000 ? 'fail' : ms > 1000 ? 'slow' : '';
+    var w = Math.min(60, Math.max(8, ms / 50));
+    return '<span class="latency-bar '+cls+'" style="width:'+w+'px;"></span><span style="font-family:monospace;font-size:var(--text-xs);">'+ms+'ms</span>';
+  }
+
+  function loadDeliveries() {
+    var params = new URLSearchParams({ page: page, limit: 30 });
+    if (search) params.set('search', search);
+    if (statusFilter) params.set('status', statusFilter);
+
+    apiRequest('/api/admin/delivery-attempts?' + params).then(function(data) {
+      var attempts = data.attempts || [];
+      document.getElementById('delivery-count').textContent = (data.total || attempts.length) + ' attempt(s)';
+
+      var success = 0, failed = 0, pending = 0, totalLatency = 0, latencyCount = 0;
+      attempts.forEach(function(a) {
+        if (a.status === 'success') success++;
+        else if (a.status === 'failed') failed++;
+        else pending++;
+        if (a.latencyMs) { totalLatency += a.latencyMs; latencyCount++; }
+      });
+      document.getElementById('dl-success').textContent = data.stats ? data.stats.success : success;
+      document.getElementById('dl-failed').textContent = data.stats ? data.stats.failed : failed;
+      document.getElementById('dl-pending').textContent = data.stats ? data.stats.pending : pending;
+      document.getElementById('dl-avg-latency').textContent = latencyCount ? Math.round(totalLatency / latencyCount) : '—';
+
+      if (!attempts.length) {
+        document.getElementById('delivery-tbody').innerHTML = '<tr><td colspan="8" style="text-align:center;padding:var(--space-8);color:var(--text-muted);">No delivery logs found.</td></tr>';
+        return;
+      }
+      document.getElementById('delivery-tbody').innerHTML = attempts.map(function(a) {
+        return '<tr><td><a href="orders.html" style="color:var(--green-500);font-family:monospace;font-size:var(--text-xs);">'+escapeHtml(a.orderId)+'</a></td><td style="text-align:center;"><strong>#'+escapeHtml(String(a.attemptNumber||1))+'</strong></td><td>'+statusBadge(a.status)+'</td><td style="font-family:monospace;font-size:var(--text-xs);">'+(a.responseCode||'—')+'</td><td>'+latencyDisplay(a.latencyMs)+'</td><td class="td-muted" style="font-family:monospace;font-size:11px;">'+(a.providerRef||'—')+'</td><td class="td-muted">'+escapeHtml(a.initiatedBy||'system')+'</td><td class="td-muted">'+formatDate(a.createdAt)+'</td></tr>';
+      }).join('');
+
+      var totalPages = data.totalPages || 1;
+      var pag = document.getElementById('delivery-pagination');
+      pag.innerHTML = '';
+      if (page > 1) { var prev = document.createElement('button'); prev.className='page-btn'; prev.textContent='‹'; prev.onclick=function(){ page--; loadDeliveries(); }; pag.appendChild(prev); }
+      var cur = document.createElement('button'); cur.className='page-btn active'; cur.textContent=page; pag.appendChild(cur);
+      if (page < totalPages) { var next = document.createElement('button'); next.className='page-btn'; next.textContent='›'; next.onclick=function(){ page++; loadDeliveries(); }; pag.appendChild(next); }
+    }).catch(function(err) {
+      document.getElementById('delivery-tbody').innerHTML = '<tr><td colspan="8" style="text-align:center;padding:var(--space-8);color:var(--error);">'+escapeHtml(err.message||'Failed to load delivery logs.')+'</td></tr>';
+    });
+  }
+
+  var debounce;
+  document.getElementById('delivery-search').addEventListener('input', function() {
+    clearTimeout(debounce); debounce = setTimeout(function(){ search = document.getElementById('delivery-search').value; page=1; loadDeliveries(); }, 400);
+  });
+  document.getElementById('delivery-status-filter').addEventListener('change', function(){ statusFilter=this.value; page=1; loadDeliveries(); });
+  document.getElementById('refresh-btn').addEventListener('click', function(){ loadDeliveries(); showToast('Refreshed.','success'); });
+
+  loadDeliveries();
+});
+</script>
+</body>
+</html>
